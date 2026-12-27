@@ -1,0 +1,215 @@
+
+import { API_URL } from '../../Api/config';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import axios from '../../Api/apiClient';
+import JobCard from './utilities/Jobcard';
+import Pagination from '../../Components/Common/Pagination';
+import usePagination from '../../utils/usePagination';
+import BlinkingArrow from './utilities/BlinkingArow';
+import { takeSearch } from '../../utils/pendingSearch';
+import SearchBox from './utilities/SearchBox';
+import QuickFilterDropdowns, { applyAdvancedFilters } from './utilities/Filter';
+
+
+
+
+const EMPTY_SEARCH = { keyword: '', location: '', suggestionType: '', near: null };
+const EMPTY_FILTERS = {
+  jobtype: '',
+  jobmode: '',
+  experience: '',
+  location: '',
+  datePosted: '',
+  salary: 0,
+  salaryType: 'annual',
+};
+const JOBS_PER_PAGE = 6;
+
+// What the search box sends to the backend
+const toQuery = ({ keyword, location, suggestionType, near }) => {
+  const query = {};
+  const word = keyword.trim();
+  const place = location.trim();
+
+  if (word) {
+    const field = {
+      jobtype: 'jobtype',
+      jobmode: 'jobmode',
+      industry: 'industry',
+      filter: 'company_type',
+    }[suggestionType] || 'search';
+    query[field] = word;
+  }
+  if (/^remote$/i.test(place) && !query.jobmode) {
+    query.jobmode = 'Remote';
+  } else if (place) {
+    query.location = place;
+  } else if (near) {
+    Object.assign(query, near); // lat, lng and radius
+  }
+  return query;
+};
+
+// The backend sends the results in pages of at most 100
+const fetchAllResults = async (query) => {
+  const jobs = [];
+  for (let page = 1; ; page++) {
+    const { data } = await axios.get(`${API_URL}/api/empjob/search/`, {
+      params: { ...query, page, page_size: 100 },
+    });
+    jobs.push(...data.results);
+    if (!data.next) return jobs;
+  }
+};
+
+function CandidateHome() {
+  const [jobData, setJobData] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchPerformed, setSearchPerformed] = useState(false);
+  const [searchParams, setSearchParams] = useState(EMPTY_SEARCH);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const latestSearch = useRef(0);
+
+  const filteredJobs = useMemo(() => applyAdvancedFilters(filters, jobData), [filters, jobData]);
+  const { pageItems, pager, setPage } = usePagination(filteredJobs, JOBS_PER_PAGE);
+
+  const handleSearch = async (params = searchParams) => {
+    const search = ++latestSearch.current;
+    const query = toQuery(params);
+    setLoading(true);
+    setError(null);
+    setSearchPerformed(Object.keys(query).length > 0);
+    setPage(1);
+    try {
+      const jobs = await fetchAllResults(query);
+      if (search === latestSearch.current) setJobData(jobs);
+    } catch (error) {
+      if (search !== latestSearch.current) return;
+      console.error('Error loading jobs:', error.message);
+      setJobData([]);
+      setError('Jobs could not be loaded. Please try again.');
+    } finally {
+      if (search === latestSearch.current) setLoading(false);
+    }
+  };
+
+  const handleSearchInputChange = ({ target: { name, value, suggestionType = '' } }) => {
+    setSearchParams((prev) => ({
+      ...prev,
+      [name]: value,
+      // A typed place replaces "near me"
+      near: name === 'location' && value ? null : prev.near,
+      // Typing a new keyword ends the choice made from the suggestions
+      suggestionType: name === 'keyword' ? suggestionType : prev.suggestionType,
+    }));
+  };
+
+  const handleNear = (near) => {
+    const params = { ...searchParams, near, location: '' };
+    setSearchParams(params);
+    handleSearch(params);
+  };
+
+  const handleFiltersChange = (newFilters) => {
+    setFilters(newFilters);
+    setPage(1);
+  };
+
+  const showAllJobs = () => {
+    setSearchParams(EMPTY_SEARCH);
+    setFilters(EMPTY_FILTERS);
+    handleSearch(EMPTY_SEARCH);
+  };
+
+  useEffect(() => {
+    const start = { ...EMPTY_SEARCH, ...takeSearch() }; // a search typed on the home page
+    setSearchParams(start);
+    handleSearch(start);
+  }, []);
+
+  return (
+    <div className="find-job-page-h1233">
+      <div className="find-job-header-h1233">
+        <h1>Find Your Next Opportunity</h1>
+        <p>Search by title, skill or company, then narrow the list with the filters.</p>
+      </div>
+
+      <SearchBox
+        searchParams={searchParams}
+        handleSearchInputChange={handleSearchInputChange}
+        handleSearch={handleSearch}
+        handleNear={handleNear}
+        isSearching={loading}
+      />
+
+      <QuickFilterDropdowns
+        filters={filters}
+        setFilters={handleFiltersChange}
+        jobData={jobData}
+        isSearching={loading}
+        onResetAllFilters={showAllJobs}
+      />
+
+      {error && (
+        <div className="error-container-h1233" role="alert">
+          <p className="error-text-h1233">{error}</p>
+          <button onClick={() => handleSearch()} className="reset-filters-button">
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="loading-container-h1233">
+          <div className="spinner-h1233"></div>
+          <p>Loading job listings...</p>
+        </div>
+      ) : !error && (
+        <div className="jobs-content-area">
+          <div className="search-status">
+            <p className="activejobs">
+              {filteredJobs.length} active job{filteredJobs.length !== 1 ? 's' : ''} found
+            </p>
+            {searchPerformed && filteredJobs.length > 0 && (
+              <button onClick={showAllJobs} className="view-all-jobs-button">
+                View All Available Jobs
+              </button>
+            )}
+          </div>
+
+          <div className="job-cards-container-h1233">
+            {pageItems.length > 0 ? (
+              pageItems.map((job) => (
+                <JobCard
+                  key={job.id}
+                  id={job.id}
+                  img={job.employer?.profile_pic}
+                  title={job.title}
+                  posted={job.posteDate}
+                  applybefore={job.applyBefore}
+                  emp_name={job.employer?.company_name || job.employer?.user_full_name || 'Company'}
+                  experience={job.experience}
+                  jobmode={job.jobmode}
+                  jobtype={job.jobtype}
+                  location={job.location}
+                  distance={searchParams.near ? job.distance_km : null}
+                  salary={job.lpa}
+                />
+              ))
+            ) : (
+              <div className="no-jobs-message-h1233">
+                <p>{searchParams.near ? 'No jobs with a map position in this distance' : 'No active jobs match your current filters'}</p>
+                <BlinkingArrow onClick={showAllJobs} />
+              </div>
+            )}
+          </div>
+
+          <Pagination {...pager} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default CandidateHome; 

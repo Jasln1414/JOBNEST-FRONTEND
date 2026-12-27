@@ -1,0 +1,339 @@
+/* WorkNest design system: colours, type, base elements, buttons, forms, dialogs. */
+:root {
+  --ink: #0f1b33;
+  --navy: #12305c;
+  --primary: #2257bf;
+  --primary-dark: #1a4597;
+  --primary-soft: #eaf1fd;
+  --accent: #0b7f70;
+  --accent-soft: #e3f5f1;
+  --amber: #96590a;
+  --amber-soft: #fdf3dc;
+  --danger: #c0362c;
+  --danger-soft: #fdecea;
+  --text: #24304a;
+  --muted: #5a6780;
+  --line: #dfe5ef;
+  --line-strong: #c3cddd;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --solid: #ffffff;
+  --field: #ffffff;
+  --ghost: #ffffff;
+  --page: #ffffff;
+  --quiet: #f1f4f9;
+  --quiet-text: #46526b;
+  --shade: rgba(255, 255, 255, .75);
+  --fill: #2257bf; /* fills behind white text */
+  --fill-hover: #1a4597;
+  --fill-ok: #0b7f70;
+  --fill-ok-hover: #086458;
+  --fill-bad: #c0362c;
+  --deep: #0f1b33;
+  --panel: #12305c;
+  --ok-text: #075f53;
+  --bad-text: #9e2a21;
+  --amber-text: #774606;
+  --focus: #9dbdf3;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 1px 2px rgba(15, 27, 51, .05), 0 6px 20px rgba(15, 27, 51, .06);
+  --shadow-lg: 0 24px 60px rgba(15, 27, 51, .28);
+  --header: 68px;
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  word-spacing: .07em;
+  -webkit-font-smoothing: antialiased;
+}
+#root { display: flex; flex-direction: column; min-height: 100vh; }
+#root > .footer { margin-top: auto; }
+h1, h2, h3, h4 { margin: 0; color: var(--ink); line-height: 1.25; letter-spacing: -.01em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+img, video { max-width: 100%; }
+a { color: var(--primary); text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sr-only, .candidate-sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Page frame ---------- */
+.wn-page { width: 100%; max-width: 1228px; margin: 0 auto; padding: 28px 24px 56px; }
+.wn-shell { display: flex; align-items: flex-start; }
+.wn-main { flex: 1; min-width: 0; min-height: calc(100vh - var(--header)); padding: 28px 32px 56px; }
+.wn-main > :not(.modal-overlay) { max-width: 1240px; margin-inline: auto; }
+.wn-page-title { margin-bottom: 20px; font-size: 26px; font-weight: 700; }
+
+/* ---------- Surfaces ---------- */
+.wn-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* ---------- Avatar ---------- */
+.wn-avatar {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: hidden;
+  border-radius: 50%; color: #fff; font-weight: 700; letter-spacing: .02em; line-height: 1; user-select: none;
+}
+.wn-avatar--square { border-radius: 22%; }
+.wn-avatar img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+
+/* ---------- Buttons ---------- */
+.wn-btn, .submit-btn, .submit-button, .candidate-submit-button, .verify-btn, .forgot-password-submit,
+.email-verification-submit, .reset-password-submit, .search-button-search, .cta-button, .post-new-job-button,
+.eh-post-job-button, .browse-button, .unique-find-jobs-button, .add-plan-button, .next-button,
+.ep-save-button, .jd-submit-btn, .edit-button, .retry-button, .error-button, .ajv-retry-button, .renew-button,
+.subscribe-button, .adminhome, .activate-button, .modal-button, .job-detail__button, .applycard-view-button,
+.ajv-details-button, .job-card-view-details, .moderation-form button, .profilepic-modal-crop-button,
+.reset-filters-button, .start-button, .complete-button, .admin-approve-btn, .el-approve-button, .btn,
+.ajv-activate-button, .cv-button, .cancel-btn, .cancel-button, .prev-button, .ep-cancel-button, .jd-cancel-btn,
+.back-button, .deactivate-button, .delete-button, .ajv-deactivate-button, .reject-button, .accept-button,
+.el-reject-button, .eh-job-toggle, .view-all-jobs-button, .add-button, .add-questions-button, .save-button,
+.unique-add-skill-btn, .skill-input button, .unique-chat-approve-button, .unique-chat-reject-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 9px 18px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: var(--fill); color: #fff; font-size: 14px; font-weight: 600; line-height: 1.3;
+  text-align: center; text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s;
+}
+.wn-btn:hover:not(:disabled), .submit-btn:hover:not(:disabled), .submit-button:hover:not(:disabled),
+.candidate-submit-button:hover:not(:disabled), .verify-btn:hover:not(:disabled), .search-button-search:hover:not(:disabled),
+.cta-button:hover, .post-new-job-button:hover, .browse-button:hover, .add-plan-button:hover, .next-button:hover,
+.ep-save-button:hover:not(:disabled), .jd-submit-btn:hover:not(:disabled), .edit-button:hover:not(:disabled),
+.subscribe-button:hover:not(:disabled), .adminhome:hover, .modal-button:hover:not(:disabled), .applycard-view-button:hover,
+.job-detail__button--apply:hover { background: var(--fill-hover); color: #fff; }
+
+/* quiet buttons */
+.wn-btn--ghost, .cancel-btn, .cancel-button, .prev-button, .ep-cancel-button, .jd-cancel-btn, .back-button,
+.modal-button.cancel, .eh-job-toggle, .view-all-jobs-button, .add-button, .add-questions-button, .cv-button,
+.ajv-details-button, .job-card-view-details, .save-button, .job-detail__button--save, .plans-table .edit-button {
+  background: var(--ghost); border-color: var(--line-strong); color: var(--navy);
+}
+.wn-btn--ghost:hover:not(:disabled), .cancel-btn:hover, .cancel-button:hover, .prev-button:hover, .ep-cancel-button:hover,
+.jd-cancel-btn:hover, .back-button:hover, .modal-button.cancel:hover:not(:disabled), .eh-job-toggle:hover:not(:disabled),
+.view-all-jobs-button:hover, .add-button:hover, .add-questions-button:hover, .cv-button:hover:not(:disabled),
+.ajv-details-button:hover, .job-card-view-details:hover, .save-button:hover:not(:disabled), .job-detail__button--save:hover,
+.plans-table .edit-button:hover:not(:disabled) {
+  background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark);
+}
+/* positive */
+.accept-button, .activate-button, .ajv-activate-button, .btn-success, .complete-button, .admin-approve-btn,
+.el-approve-button, .cv-accept-button, .unique-chat-approve-button { background: var(--fill-ok); border-color: var(--accent); color: #fff; }
+.accept-button:hover, .activate-button:hover:not(:disabled), .ajv-activate-button:hover, .btn-success:hover, .complete-button:hover,
+.admin-approve-btn:hover, .el-approve-button:hover, .cv-accept-button:hover:not(:disabled), .unique-chat-approve-button:hover {
+  background: var(--fill-ok-hover); border-color: var(--fill-ok-hover); color: #fff;
+}
+/* destructive */
+.reject-button, .deactivate-button, .ajv-deactivate-button, .delete-button, .btn-danger, .el-reject-button,
+.cv-reject-button, .cv-cancel-button, .unique-chat-reject-button { background: var(--ghost); border-color: var(--danger); color: var(--danger); }
+.reject-button:hover, .deactivate-button:hover:not(:disabled), .ajv-deactivate-button:hover, .delete-button:hover:not(:disabled),
+.btn-danger:hover, .el-reject-button:hover, .cv-reject-button:hover:not(:disabled), .cv-cancel-button:hover:not(:disabled),
+.unique-chat-reject-button:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+button:disabled, .modal-button.disabled { opacity: .55; }
+
+/* ---------- Form fields ---------- */
+.input-group input, .input-group select, .input-group textarea,
+.form-group input:not([type=file]), .form-group select, .form-group textarea,
+.candidate-form-input, .otp-input-group input, .forgot-password-input, .email-verification-input, .reset-password-input,
+.adminlogin-form input, .ep-form-group input:not([type=file]), .ep-form-group select, .jd-form-input, .jd-form-textarea,
+.modal-input, .question-input, .question-item textarea, .question-item select, .moderation-form select, .moderation-form textarea,
+.skill-input input, .ccl-search-input, .el-search-input, .admin-time-range-select, .wn-field {
+  display: block; width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm); background: var(--field); color: var(--ink); font-size: 15px;
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { resize: vertical; }
+.input-group input:focus, .input-group select:focus, .input-group textarea:focus,
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus, .candidate-form-input:focus,
+.otp-input-group input:focus, .forgot-password-input:focus, .email-verification-input:focus, .reset-password-input:focus,
+.adminlogin-form input:focus, .ep-form-group input:focus, .ep-form-group select:focus, .jd-form-input:focus, .jd-form-textarea:focus,
+.modal-input:focus, .question-input:focus, .question-item textarea:focus, .question-item select:focus,
+.moderation-form select:focus, .moderation-form textarea:focus, .skill-input input:focus, .ccl-search-input:focus, .el-search-input:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(34, 87, 191, .16);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); }
+input[readonly] { background: var(--quiet) !important; color: var(--muted) !important; }
+.input-error, .error-input, .candidate-input-error, .reset-password-input-error, .jd-form-input.error, .jd-form-textarea.error { border-color: var(--danger) !important; }
+input[type=file] { width: 100%; font-size: 14px; color: var(--muted); }
+input[type=file]::file-selector-button {
+  margin-right: 12px; padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 8px;
+  background: var(--ghost); color: var(--navy); font: 600 14px var(--font); cursor: pointer;
+}
+.input-group, .form-group, .candidate-form-group, .otp-input-group, .forgot-password-form-group,
+.email-verification-form-group, .reset-password-form-group, .ep-form-group, .jd-form-group { min-width: 0; margin-bottom: 16px; }
+.form-group label, .input-group label, .forgot-password-label, .reset-password-label, .adminlogin-form label, .ep-form-group label,
+.jd-form-label, .modal-label, .question-label, .question-item label, .moderation-form label, .cv-form-group label, .file-label {
+  display: block; margin-bottom: 6px; color: var(--ink); font-size: 14px; font-weight: 600;
+}
+.error-message, .candidate-error-message, .candidate-form-error, .reset-password-error, .ep-error-message, .jd-error, .date-validation-error {
+  margin-top: 5px; color: var(--danger); font-size: 13.5px;
+}
+.form-row, .jd-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 18px; }
+.form-row .full-width { grid-column: 1 / -1; }
+.form-actions, .jd-form-actions, .modal-actions, .modal-buttons, .ep-save-cancel, .navigation-buttons {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 12px;
+}
+
+/* ---------- Dialogs ---------- */
+.modal-overlay, .candidate-login-overlay, .otp-modal-overlay, .forgot-password-overlay, .email-verification-overlay,
+.reset-password-overlay, .ep-modal-overlay, .ep-confirm-overlay, .jd-modal-overlay, .profilepic-modal-overlay,
+.unique-chat-modal-overlay, .unique-chat-modal-overlay-emp {
+  position: fixed; inset: 0; z-index: 1000; display: flex; overflow-y: auto; padding: 20px;
+  background: rgba(13, 23, 44, .58);
+}
+.email-verification-overlay, .reset-password-overlay, .profilepic-modal-overlay, .otp-modal-overlay { z-index: 1010; }
+.modal-overlay > div, .candidate-login-content, .otp-modal-content, .forgot-password-content, .email-verification-content,
+.reset-password-content, .ep-modal-container, .ep-confirm-modal, .jd-modal-container, .profilepic-modal-container {
+  position: relative; width: 100%; max-width: 440px; margin: auto; padding: 32px;
+  border-radius: 18px; background: var(--solid); box-shadow: var(--shadow-lg);
+}
+.modal-overlay > .modal-container { max-width: 720px; }
+.modal-overlay > .modal-container:has(> form) { max-width: 460px; }
+.modal-overlay > .modal-content:has(.modal-header), .modal-overlay > .modal-content:has(.question-item) { max-width: 580px; }
+.modal-container .modal-content { padding: 0; }
+.ep-modal-container { max-width: 640px; }
+.jd-modal-container { max-width: 760px; }
+.profilepic-modal-container { max-width: 520px; }
+.profilepic-modal-backdrop { display: none; }
+.modal-content > h2, .modal-title, .candidate-login-title, .otp-modal-content h2, .forgot-password-title,
+.email-verification-title, .reset-password-title, .jd-modal-title, .ep-modal-header h2, .modal-header h2 { margin: 0 36px 18px 0; font-size: 22px; font-weight: 700; }
+.modal-header, .ep-modal-header { display: flex; align-items: flex-start; justify-content: space-between; }
+.close-icon, .candidate-login-close-icon, .otp-close-icon, .forgot-password-close, .email-verification-close, .reset-password-close,
+.ep-close-button, .modal-close, .modal-close-button, .close-modal, .jd-modal-close, .profilepic-modal-close-button {
+  position: absolute; top: 18px; right: 18px; z-index: 1; display: flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--quiet); color: var(--muted); font-size: 22px; line-height: 1;
+}
+.close-icon:hover, .candidate-login-close-icon:hover, .otp-close-icon:hover, .forgot-password-close:hover, .email-verification-close:hover,
+.reset-password-close:hover, .ep-close-button:hover, .modal-close:hover, .modal-close-button:hover, .close-modal:hover, .jd-modal-close:hover,
+.profilepic-modal-close-button:hover { background: var(--line); color: var(--ink); }
+.otp-instructions, .forgot-password-description, .email-verification-description, .reset-password-description { margin-bottom: 18px; color: var(--muted); }
+.modal-overlay .submit-btn, .candidate-submit-button, .verify-btn, .forgot-password-submit, .email-verification-submit, .reset-password-submit { width: 100%; min-height: 46px; }
+.modal-buttons .submit-btn, .modal-buttons .cancel-btn { width: auto; }
+.text-right { margin-top: 14px; text-align: right; font-size: 14px; font-weight: 600; }
+.text-gray-700, .candidate-signup-text, .resend-section, .email-verification-resend-section { margin-top: 18px; text-align: center; }
+.text-gray-700 button, .candidate-signup-text > button, .otp-resend-btn, .email-verification-resend-btn {
+  padding: 8px; border: 0; background: none; color: var(--primary); font-size: 14px; font-weight: 600;
+}
+.text-gray-700 button:hover, .candidate-signup-text > button:hover { text-decoration: underline; }
+.modal-overlay .flex.justify-center, .wn-google { display: flex; justify-content: center; margin-top: 18px; }
+.ep-confirm-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.modal-form .modal-content { margin-bottom: 18px; }
+.question-item, .question-input-group { margin-bottom: 18px; }
+.question-item textarea { min-height: 84px; }
+.code-input { font-family: Consolas, monospace !important; }
+.question-header { display: flex; align-items: center; justify-content: space-between; }
+.question-remove-button { display: flex; padding: 6px; border: 0; border-radius: 6px; background: none; color: var(--danger); }
+.question-form .button-group { margin-bottom: 18px; }
+.profilepic-modal-body { display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 34px; }
+.profilepic-modal-image { max-height: 56vh; }
+.profilepic-modal-canvas { display: none; }
+
+/* tabs used in dialogs and the candidate panel */
+.ep-modal-tabs, .cv-modal-tabs { display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.ep-tab-button, .cv-tab-button { padding: 10px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.ep-tab-button.active, .cv-tab-button.active { border-color: var(--primary); color: var(--primary); }
+
+/* ---------- Status labels ---------- */
+.wn-tag, .status-active, .status-expired, .eh-job-status-active, .eh-job-status-inactive, .admin-status, .ccl-status-badge, .el-status-badge,
+.status-badge, .ajv-active-status, .ajv-inactive-status, .unique-status-indicator, .job-card-type, .job-card-applied, .status-cell > p, span.status-cell,
+.cv-status-badge, .cv-attended-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 99px; background: var(--primary-soft); color: var(--primary-dark);
+  font-size: 12.5px; font-weight: 600; line-height: 1.6; white-space: nowrap;
+}
+.status-active, .eh-job-status-active, .admin-status-active, .ccl-status-active, .el-status-active, .ajv-active-status, .unique-accepted,
+.job-card-applied, .status-cell.accepted > p, span.status-cell.accepted, .status-cell.completed > p, span.status-cell.completed, .cv-status-accepted, .cv-attended-badge { background: var(--accent-soft); color: var(--ok-text); }
+.status-expired, .status-inactive, .eh-job-status-inactive, .admin-status-inactive, .ccl-status-inactive, .el-status-inactive, .ajv-inactive-status, .unique-inactive { background: var(--quiet); color: var(--quiet-text); }
+.unique-rejected, .status-cell.rejected > p, span.status-cell.rejected, .cv-status-rejected, .cv-status-cancelled { background: var(--danger-soft); color: var(--bad-text); }
+.unique-in-progress, .cv-status-scheduled { background: var(--amber-soft); color: var(--amber); }
+
+/* ---------- Loading, errors, empty ---------- */
+.loading-container, .error-container, .not-found-container, .ajv-loading-container, .ajv-error-container, .loading-container-h1233,
+.unique-loading, .loading, .no-interviews, .el-loading, .admin-loading, .job-detail__loading, .job-detail__error, .wn-loading,
+.empty-state, .unique-no-applications-message, .eh-loading-message, .eh-error-message, .ajv-no-jobs-container, .no-plans-message,
+.no-job-applications-message, .applycard-no-applications, .cv-no-selection {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  min-height: 240px; padding: 40px 20px; color: var(--muted); text-align: center;
+}
+.loading-spinner, .ajv-loading-spinner, .spinner-h1233, .wn-spinner, .spinner-overlay .spinner {
+  width: 38px; height: 38px; border: 3px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: wn-spin .8s linear infinite;
+}
+.spinner-overlay { position: fixed; inset: 0; z-index: 1100; display: flex; align-items: center; justify-content: center; background: var(--shade); }
+.verify-btn .spinner, .email-verification-spinner, .submit-button .spinner, .mini-spinner, .loading-cell .spinner, .unique-chat-send-button .loading-spinner {
+  display: inline-block; width: 16px; height: 16px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: wn-spin .8s linear infinite;
+}
+@keyframes wn-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* ---------- Tables ---------- */
+.is-table-wrapper, .table-container, .ccl-table-container, .el-table-container, .admin-table-container, .table-responsive, .wn-table-scroll {
+  overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow);
+}
+.is-data-table, .schedule-table, .ccl-candidate-table, .el-employer-table, .admin-table, .plans-table, .table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.is-data-table th, .schedule-table th, .ccl-candidate-table th, .el-employer-table th, .admin-table th, .plans-table th, .table th {
+  padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--quiet); color: var(--muted); font-size: 13px; font-weight: 600; text-align: left; white-space: nowrap;
+}
+.is-data-table td, .schedule-table td, .ccl-candidate-table td, .el-employer-table td, .admin-table td, .plans-table td, .table td { padding: 13px 16px; border-bottom: 1px solid var(--quiet); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+.is-data-table tbody tr:hover, .schedule-table tbody tr:hover, .ccl-candidate-table tbody tr:hover, .el-employer-table tbody tr:hover, .plans-table tbody tr:hover { background: var(--quiet); }
+.schedule-table .accept-button, .schedule-table .reject-button, .schedule-table .start-button, .schedule-table .complete-button,
+.admin-approve-btn, .el-approve-button, .el-reject-button, .plans-table button { min-height: 36px; margin: 2px 8px 2px 0; padding: 6px 14px; font-size: 13.5px; }
+
+/* ---------- Third-party pieces brought into the theme ---------- */
+.swal2-popup { border-radius: 18px !important; font-family: var(--font) !important; }
+.swal2-title { color: var(--ink) !important; font-size: 22px !important; }
+.swal2-styled { border-radius: var(--radius-sm) !important; font-size: 15px !important; font-weight: 600 !important; }
+.swal2-confirm { background-color: var(--fill) !important; }
+.swal2-container { z-index: 1200 !important; }
+.Toastify__toast-container { max-width: calc(100vw - 24px); }
+/* Below the header, so a message never covers the menu, bell or account buttons. */
+.Toastify__toast-container--top-center { top: calc(var(--header) + 8px) !important; }
+@media (max-width: 480px) { .Toastify__toast-container--top-center { margin-left: 12px; } }
+.Toastify__toast { font-family: var(--font); }
+
+/* On phones each row becomes a small card; every cell shows its own column name. */
+@media (max-width: 1180px) {
+  .plans-table .description-cell { min-width: 150px; }
+  .el-employer-table :is(th, td), .schedule-table :is(th, td), .plans-table :is(th, td), .is-data-table :is(th, td) { padding-inline: 10px; }
+  .el-employer-table td[data-label="Email"], .ccl-candidate-table td[data-label="Email"] { min-width: clamp(150px, 100vw - 616px, 206px); overflow-wrap: anywhere; }
+  .el-employer-table :is(th, td) { padding-inline: 8px; }
+  .el-employer-table td button { margin-right: 4px; padding-inline: 11px; }
+  /* iPhones zoom into fields with smaller text and stay zoomed. */
+  :is(input, select, textarea):not([type=checkbox], [type=radio], [type=file]) { font-size: 16px !important; }
+}
+@media (max-width: 760px) {
+  .ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table { display: block; }
+  :is(.ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :is(.ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table) :is(tbody, tr) { display: block; }
+  :is(.ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table) tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  :is(.ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table) td { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 5px 0; border: 0; overflow-wrap: anywhere; white-space: normal; }
+  :is(.ccl-candidate-table, .el-employer-table, .schedule-table, .is-data-table, .plans-table) td[data-label]::before { content: attr(data-label); flex: 0 0 96px; color: var(--muted); font-size: 13.5px; font-weight: 400; }
+  :is(.el-employer-table, .ccl-candidate-table) td[data-label="Email"] { min-width: 0; }
+  .el-employer-table td { padding-inline: 0; }
+  :is(.el-employer-table, .schedule-table, .is-data-table, .plans-table) td[data-label="Actions"] :is(button, a) { white-space: nowrap; overflow-wrap: normal; }
+}
+@media (max-width: 380px) {
+  :is(.el-employer-table, .schedule-table, .is-data-table, .plans-table) td[data-label="Actions"] { flex-wrap: wrap; gap: 6px 4px; }
+  :is(.el-employer-table, .schedule-table, .is-data-table, .plans-table) td[data-label="Actions"]::before { flex-basis: 100%; }
+}
+
+@media (max-width: 1100px) { .wn-main { padding: 24px 24px 48px; } }
+@media (max-width: 600px) {
+  .wn-main { padding: 18px 16px 40px; }
+  .wn-page { padding: 18px 16px 40px; }
+  .wn-page-title { font-size: 22px; }
+  .modal-overlay, .candidate-login-overlay, .otp-modal-overlay, .forgot-password-overlay, .email-verification-overlay,
+  .reset-password-overlay, .ep-modal-overlay, .jd-modal-overlay, .profilepic-modal-overlay { padding: 12px; }
+  .modal-overlay > div, .candidate-login-content, .otp-modal-content, .forgot-password-content, .email-verification-content,
+  .reset-password-content, .ep-modal-container, .jd-modal-container, .profilepic-modal-container { padding: 24px 18px; }
+}

@@ -1,0 +1,167 @@
+/* SideBar.css */
+
+/* Sidebar Container */
+.employer-sidebar {
+  width: 250px;
+  background: #1e3a8a; /* Primary blue color */
+  color: #ffffff;
+  height: calc(100vh - 70px); /* Adjust for header height (70px from Employheader.css) */
+  position: fixed;
+  top: 70px; /* Match header height */
+  left: 0;
+  padding: 20px;
+  z-index: 1000; /* Below header (z-index: 1000 from Employheader.css) */
+  transition: transform 0.3s ease-in-out, width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 0 5px 5px 0;
+}
+
+.employer-sidebar:hover {
+  width: 260px; /* Slight expansion on hover for interactivity */
+}
+
+/* Mobile Sidebar Toggle */
+.employer-sidebar.open {
+  transform: translateX(0);
+}
+
+@media (max-width: 768px) {
+  .employer-sidebar {
+    transform: translateX(-100%);
+    width: 100%; /* Full width on mobile */
+    height: auto; /* Fit content height */
+    position: fixed;
+    top: 70px; /* Account for header height */
+    border-radius: 0;
+  }
+}
+
+/* Sidebar Logo */
+.employer-sidebar-logo h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin:  30px;
+  color: #ffffff;
+}
+
+/* Post Job Button */
+.employer-post-job-button-sidebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #13265e;
+  color: #ffffff;
+  padding: 12px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.employer-post-job-button-sidebar:hover {
+  background: #059669; /* Darker green on hover */
+  transform: translateY(-2px);
+}
+
+.employer-post-job-button-sidebar.disabled {
+  background: #6b7280; /* Grey for disabled state */
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sidebar List */
+.employer-sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1; /* Ensure list takes available space */
+}
+
+/* Sidebar Links */
+.employer-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.employer-sidebar-link:hover,
+.employer-sidebar-link.active {
+ background: #fdfdfd;/* Vibrant indigo for hover/active */
+  color: #000000; /* Soft light indigo for text */
+}
+
+/* Icon Styling */
+.employer-sidebar-link .icon,
+.employer-post-job-button-sidebar .icon,
+.signout .icon-1 {
+  font-size: 1.4rem; /* Larger icons for visibility */
+  color: #e6f0fa; /* Light blue for contrast */
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.employer-sidebar-link:hover .icon,
+.employer-sidebar-link.active .icon,
+.employer-post-job-button-sidebar:hover .icon,
+.signout:hover .icon-1 {
+  color: #10b981; /* Green on hover for vibrancy */
+  transform: scale(1.1); /* Slight zoom effect */
+}
+
+/* Sign Out Button */
+.signout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #911717;
+  color: #ffffff;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  margin-top: auto; /* Push to bottom of flex container */
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.signout:hover {
+  background: #b91c1c; /* Darker red on hover */
+  transform: translateY(-2px);
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 250px; /* Match sidebar width */
+  flex: 1;
+  padding: 20px;
+  min-height: 100vh;
+  background: #f4f7fc;
+  transition: margin-left 0.3s ease;
+  padding-top: 70px; /* Account for header height */
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0; /* No margin on mobile */
+    padding-top: 70px; /* Ensure content starts below header */
+  }
+}
+
+/* Ensure content wrapper accounts for header */
+.subscription-wrapper,
+.eh-container {
+  padding-top: 70px; /* Match header height */
+}

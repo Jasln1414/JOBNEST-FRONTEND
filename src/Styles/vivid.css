@@ -1,0 +1,112 @@
+/* Colour themes. The light theme is in theme.css; the four dark ones only change the shared colours here. */
+html[data-dark] {
+  color-scheme: dark;
+  --ink: #ffffff; --navy: #e6eaff; --text: #e8ebfa; --muted: #ccd3ea;
+  --line: rgba(255, 255, 255, .15); --line-strong: rgba(255, 255, 255, .32);
+  --card: linear-gradient(145deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .04));
+  --ghost: rgba(255, 255, 255, .07); --quiet: rgba(255, 255, 255, .06); --field: rgba(255, 255, 255, .06); --page: transparent;
+  --quiet-text: #e6e9f7; --shade: rgba(5, 5, 20, .66);
+  --accent: #4ade9f; --accent-soft: rgba(52, 211, 153, .2); --ok-text: #a7f5d3; --fill-ok: #047857; --fill-ok-hover: #065f46;
+  --amber: #fcd34d; --amber-soft: rgba(251, 191, 36, .2); --amber-text: #fde08a;
+  --danger: #ffc9c9; --danger-soft: rgba(248, 113, 113, .2); --bad-text: #ffd6d6; --fill-bad: #be123c;
+  --focus: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .12);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+html[data-theme=aurora] {
+  --bg: #120d2b; --solid: #221a48; --deep: #0d0920; --glow-1: #6d28d9; --glow-2: #be185d; --glow-3: #0e7490;
+  --primary: #c4b1ff; --primary-dark: #e6dcff; --primary-soft: rgba(167, 139, 250, .22);
+  --fill: linear-gradient(120deg, #7c3aed, #c0267e); --fill-hover: linear-gradient(120deg, #6d28d9, #a21c6a);
+}
+html[data-theme=ocean] {
+  --bg: #061a33; --solid: #0e2c52; --deep: #041225; --glow-1: #1d4ed8; --glow-2: #0e7490; --glow-3: #4f46e5;
+  --primary: #8ed0ff; --primary-dark: #d3ecff; --primary-soft: rgba(56, 170, 248, .22);
+  --fill: linear-gradient(120deg, #2563eb, #0e7490); --fill-hover: linear-gradient(120deg, #1d4ed8, #155e75);
+}
+html[data-theme=sunset] {
+  --bg: #260d1f; --solid: #431a37; --deep: #1b0816; --glow-1: #c2410c; --glow-2: #be185d; --glow-3: #7e22ce;
+  --primary: #ffbd8a; --primary-dark: #ffe3cc; --primary-soft: rgba(251, 146, 60, .22);
+  --fill: linear-gradient(120deg, #c2410c, #be185d); --fill-hover: linear-gradient(120deg, #9a3412, #9d174d);
+}
+html[data-theme=emerald] {
+  --bg: #04211f; --solid: #0b3b36; --deep: #031715; --glow-1: #065f46; --glow-2: #155e75; --glow-3: #3f6212;
+  --primary: #7eebc4; --primary-dark: #cbf9e8; --primary-soft: rgba(52, 211, 153, .2);
+  --fill: linear-gradient(120deg, #047857, #0e7490); --fill-hover: linear-gradient(120deg, #065f46, #155e75);
+}
+
+/* coloured light behind the glass; fixed, so it never moves or repaints while scrolling */
+html[data-dark] body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .36;
+  background:
+    radial-gradient(52vw 60vh at 4% 8%, var(--glow-1), transparent 70%),
+    radial-gradient(48vw 56vh at 100% 30%, var(--glow-2), transparent 70%),
+    radial-gradient(60vw 50vh at 45% 108%, var(--glow-3), transparent 70%);
+}
+
+/* The blur sits on ::before: on the bar itself it would trap the phone menus inside the bar. */
+html[data-dark] .wn-header { background: none; }
+html[data-dark] .wn-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--solid) 86%, transparent); backdrop-filter: blur(16px); }
+html[data-dark] .wn-brand img { padding: 3px; border-radius: 9px; background: #fff; }
+html[data-dark] .wn-side a.wn-side__link.active, html[data-dark] .wn-nav a.active { background: var(--fill); color: #fff; }
+html[data-dark] .wn-side a.wn-side__link.active svg { color: #fff; }
+@media (min-width: 1101px) { html[data-dark] .wn-side { background: color-mix(in srgb, var(--solid) 55%, transparent); } }
+html[data-dark] .footer { background: var(--deep); }
+
+/* pop-ups: tinted glass over a blurred page */
+html[data-dark] :is(.modal-overlay, .candidate-login-overlay, .otp-modal-overlay, .forgot-password-overlay, .email-verification-overlay,
+  .reset-password-overlay, .ep-modal-overlay, .ep-confirm-overlay, .jd-modal-overlay, .profilepic-modal-overlay, .unique-chat-modal-overlay,
+  .unique-chat-modal-overlay-emp, .swal2-container.swal2-backdrop-show) { background: rgba(6, 4, 20, .6) !important; backdrop-filter: blur(9px); }
+html[data-dark] :is(.modal-overlay > div, .candidate-login-content, .otp-modal-content, .forgot-password-content, .email-verification-content,
+  .reset-password-content, .ep-modal-container, .ep-confirm-modal, .jd-modal-container, .profilepic-modal-container, .unique-chat-modal-container, .swal2-popup) {
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(130% 80% at 0 0, color-mix(in srgb, var(--glow-1) 50%, transparent), transparent 62%),
+    radial-gradient(110% 80% at 100% 100%, color-mix(in srgb, var(--glow-2) 38%, transparent), transparent 62%), var(--solid) !important;
+}
+html[data-dark] :is(.modal-overlay .modal-container .modal-content) { border: 0; background: none !important; }
+
+/* highlight colours */
+html[data-dark] :is(.wn-page-title, .find-job-header-h1233 h1, .land h2, .saved-jobs-title, .unique-applyed-jobs-heading, .job-applications-main-title, .eh-user-details h2) {
+  width: fit-content; max-width: 100%; background: linear-gradient(100deg, #fff 25%, var(--primary)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-dark] .wn-main > .wn-page-title { width: auto; }
+html[data-dark] :is(.stat-icon, .admin-stat-icon) { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+html[data-dark] :is(.remaining-icon, .employer-icon) { background: linear-gradient(135deg, #059669, #0891b2); }
+html[data-dark] :is(.expiry-icon, .pending-icon) { background: linear-gradient(135deg, #ea580c, #db2777); }
+html[data-dark] :is(.job-card, .eh-job-card, .ajv-job-card, .plan-card, .usage-stat-card, .admin-stat-card, .admin-quick-action-card) { --edge: #a78bfa; border-top: 3px solid var(--edge); transition: border-color .15s, box-shadow .15s; }
+html[data-dark] :is(.job-cards-container-h1233, .jobs-grid, .jobs-grid-saved, .eh-job-grid, .ajv-job-grid, .plans-grid, .usage-stats-container, .admin-stats-grid, .admin-quick-actions) > :nth-child(4n+2) { --edge: #38bdf8; }
+html[data-dark] :is(.job-cards-container-h1233, .jobs-grid, .jobs-grid-saved, .eh-job-grid, .ajv-job-grid, .plans-grid, .usage-stats-container, .admin-stats-grid, .admin-quick-actions) > :nth-child(4n+3) { --edge: #fb7185; }
+html[data-dark] :is(.job-cards-container-h1233, .jobs-grid, .jobs-grid-saved, .eh-job-grid, .ajv-job-grid, .plans-grid, .usage-stats-container, .admin-stats-grid, .admin-quick-actions) > :nth-child(4n) { --edge: #fbbf24; }
+html[data-dark] :is(.job-card, .eh-job-card, .ajv-job-card, .plan-card, .admin-quick-action-card):hover { border-color: var(--edge); box-shadow: 0 12px 34px color-mix(in srgb, var(--edge) 30%, transparent); }
+html[data-dark] .subscription-cta, html[data-dark] :is(.left-panel, .profile-wrapper > .sidebar) { background: var(--fill); color: #fff; }
+html[data-dark] :is(.warning-cta, .renewal-notice) { background: var(--amber-soft); color: var(--amber-text); }
+html[data-dark] .pf-hero__banner { background: linear-gradient(100deg, var(--glow-1), color-mix(in srgb, var(--glow-2) 55%, transparent)), url('../assets/photos/office-banner.jpg') center / cover; }
+html[data-dark] .land-hero { background: radial-gradient(90% 120% at 0 0, color-mix(in srgb, var(--glow-1) 70%, transparent), transparent 70%), var(--deep); }
+html[data-dark] .land-search { border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .08); }
+html[data-dark] .inactive-job .job-card { opacity: .8; }
+
+/* other people's components */
+html[data-dark] :is(select option, select optgroup) { background: var(--solid); color: #fff; }
+html[data-dark] input:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: 0 0 0 60px var(--solid) inset !important; }
+html[data-dark] :is(iframe, .interview-room__call) { color-scheme: light; }
+html[data-dark] :is(.swal2-html-container, .swal2-close) { color: var(--text) !important; }
+html[data-dark] .swal2-confirm { background: var(--fill) !important; }
+html[data-dark] .swal2-cancel { border: 1px solid var(--line-strong) !important; background: var(--ghost) !important; }
+html[data-dark] .Toastify__toast { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--solid); color: #fff; }
+html[data-dark] .ant-dropdown .ant-dropdown-menu { border: 1px solid var(--line-strong); background: var(--solid); }
+html[data-dark] .EZDrawer .EZDrawer__container { background: var(--solid) !important; }
+html[data-dark] .recharts-text { fill: var(--muted); }
+html[data-dark] .recharts-cartesian-grid line { stroke: rgba(255, 255, 255, .16); }
+html[data-dark] .recharts-default-tooltip { border-color: var(--line-strong) !important; background: var(--solid) !important; }
+html[data-dark] .recharts-tooltip-cursor { stroke: rgba(255, 255, 255, .4); }
+
+/* colour picker */
+.wn-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wn-theme { display: grid; gap: 10px; padding: 10px; border: 2px solid var(--line-strong); border-radius: 14px; background: var(--ghost); color: var(--ink); font-weight: 600; text-align: left; }
+.wn-theme:hover { border-color: var(--primary); }
+.wn-theme[aria-pressed=true] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.wn-theme__swatch { height: 58px; border: 1px solid var(--line); border-radius: 9px; }
+.wn-theme__name { display: flex; align-items: center; justify-content: space-between; min-height: 20px; padding: 0 3px; }
+@media (max-width: 420px) {
+  .wn-header:has(.notification-bell) .wn-brand { font-size: 0; gap: 0; } /* logo only, to leave room for the buttons */
+}
+html[data-dark] .card .wn-table-scroll, html[data-dark] .card .table-responsive { background: none; }

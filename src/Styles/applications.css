@@ -1,0 +1,70 @@
+/* Screening questions, answers and application status, for candidates and employers. */
+.question-card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.question-types, .question-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.question-suggestions { margin: 0 0 20px; }
+.question-suggestions p { flex-basis: 100%; color: var(--ink); font-size: 14px; font-weight: 600; }
+.question-type { min-height: 36px; padding: 6px 13px; border: 1px solid var(--line-strong); border-radius: 99px; background: none; color: var(--text); font-size: 13.5px; font-weight: 600; text-align: left; }
+.question-type:hover { border-color: var(--primary); }
+.question-type.is-active { border-color: transparent; background: var(--fill); color: #fff; }
+.question-hint { margin: 6px 0 10px; font-size: 13.5px; }
+.question-option { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.option-input { width: 100%; min-height: 42px; padding: 9px 13px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--field); color: var(--ink); }
+.option-input:focus { border-color: var(--primary); outline: 2px solid var(--focus); outline-offset: 0; }
+.question-link { margin-bottom: 12px; padding: 4px 0; border: 0; background: none; color: var(--primary); font-weight: 600; }
+.question-required { display: flex; align-items: center; gap: 9px; margin: 12px 0 0; color: var(--text); font-size: 14px; }
+.question-required input, .answer-choice input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--fill); }
+.question-summary { margin: 10px 0 0; padding-left: 20px; }
+.question-summary li { margin-bottom: 5px; overflow-wrap: anywhere; }
+
+.answer-progress { margin-bottom: 18px; }
+.answer-progress progress { display: block; width: 100%; height: 7px; margin-top: 5px; accent-color: var(--fill-ok); }
+fieldset.question-item { min-width: 0; margin: 0 0 22px; padding: 0; border: 0; }
+.question-item legend { margin-bottom: 8px; padding: 0; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+.answer-choices { display: grid; gap: 8px; }
+.answer-choices--row { grid-template-columns: 1fr 1fr; }
+.question-item .answer-choice { display: flex; align-items: center; gap: 11px; margin: 0; padding: 11px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); font-weight: 500; cursor: pointer; }
+.question-item .answer-choice:hover { border-color: var(--primary); }
+.question-item .answer-choice.is-active { border-color: var(--primary); background: var(--primary-soft); color: var(--ink); }
+.answer-choice span { min-width: 0; overflow-wrap: anywhere; }
+
+.answer-list { margin: 0; padding: 0; list-style: none; }
+.answer-list .cv-answer { margin-top: 5px; white-space: pre-line; overflow-wrap: anywhere; }
+.answer-options { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 0; padding: 0; list-style: none; }
+.answer-options li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 13.5px; }
+.answer-options li.is-active { border-color: transparent; background: var(--accent-soft); color: var(--ok-text); font-weight: 600; }
+
+.status-tag { display: inline-block; padding: 3px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 600; line-height: 1.6; white-space: nowrap; background: var(--primary-soft); color: var(--primary-dark); }
+.status-tag--good { background: var(--accent-soft); color: var(--ok-text); }
+.status-tag--wait { background: var(--amber-soft); color: var(--amber-text); }
+.status-tag--bad { background: var(--danger-soft); color: var(--bad-text); }
+.status-tracker h2 .status-tag { margin-left: 8px; vertical-align: 1px; }
+.status-stages { display: flex; margin: 0; padding: 0; list-style: none; }
+.status-stage { position: relative; flex: 1; min-width: 0; color: var(--muted); text-align: center; }
+.status-stage + .status-stage::before { content: ''; position: absolute; top: 15px; right: 50%; width: 100%; height: 2px; background: var(--line-strong); }
+.status-stage.is-done::before, .status-stage.is-now::before { background: var(--fill-ok); }
+.status-stage__dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: 0 auto 8px; border: 2px solid var(--line-strong); border-radius: 50%; background: var(--solid); font-size: 13px; font-weight: 700; }
+.status-stage__name { display: block; padding: 0 3px; font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.status-stage:is(.is-done, .is-now) .status-stage__dot { border-color: transparent; background: var(--fill-ok); color: #fff; }
+.status-stage.is-now .status-stage__name { color: var(--ink); font-weight: 700; }
+.status-stage.is-now .status-stage__dot { box-shadow: 0 0 0 4px var(--accent-soft); }
+.status-stage.is-bad .status-stage__dot { background: var(--fill-bad); box-shadow: 0 0 0 4px var(--danger-soft); }
+.status-meaning { margin-top: 20px; padding: 15px 17px; border-radius: 12px; background: var(--primary-soft); color: var(--text); }
+.status-meaning strong { color: var(--ink); }
+.status-meaning--good { background: var(--accent-soft); }
+.status-meaning--wait { background: var(--amber-soft); }
+.status-meaning--bad { background: var(--danger-soft); }
+.status-meaning .wn-btn { margin-top: 12px; }
+.status-subtitle { margin: 22px 0 10px; font-size: 16px; }
+.status-history { margin: 0; padding: 0 0 0 7px; list-style: none; }
+.status-history li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 0 0 14px 20px; border-left: 2px solid var(--line-strong); }
+.status-history li:last-child { padding-bottom: 0; border-color: transparent; }
+.status-history li::before { content: ''; position: absolute; top: 6px; left: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--fill); }
+.status-history li.status-history--good::before { background: var(--fill-ok); }
+.status-history li.status-history--bad::before { background: var(--fill-bad); }
+.status-history li.status-history--wait::before { background: var(--amber); }
+.status-history strong { color: var(--ink); }
+.status-history time { color: var(--muted); font-size: 13.5px; }
+
+.applycard-stages { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.applycard-candidate-details .status-tag { margin-top: 5px; }
+@media (max-width: 480px) { .status-stage__name { padding: 0; font-size: 10.5px; letter-spacing: -.01em; } .status-stage__dot { width: 28px; height: 28px; } .status-stage + .status-stage::before { top: 13px; } }

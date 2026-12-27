@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Set the saved colours before anything is drawn (see src/utils/themes.js).
+      (function () {
+        var id = 'aurora';
+        try { id = localStorage.getItem('worknest-theme') || id; } catch (e) { /* storage blocked */ }
+        if (!/^(aurora|ocean|sunset|emerald|light)$/.test(id)) id = 'aurora';
+        document.documentElement.setAttribute('data-theme', id);
+        if (id !== 'light') document.documentElement.setAttribute('data-dark', '');
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Search jobs, apply, chat and interview, or hire people for your company." />
+    <title>WorkNest: jobs and hiring</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

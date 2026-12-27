@@ -1,0 +1,209 @@
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(25, 25, 25, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+/* ===== Modal Content ===== */
+.modal-content {
+  background-color: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: fadeInUp 0.3s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Heading ===== */
+.modal-content h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* ===== Question Item ===== */
+.question-item {
+  margin-bottom: 1.5rem;
+}
+
+.question-item label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+/* ===== Textarea & Select ===== */
+.question-item textarea,
+.question-item select {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.question-item textarea:focus,
+.question-item select:focus {
+  border-color: #4f46e5;
+  outline: none;
+}
+
+/* ===== Code Input Style ===== */
+.code-input {
+  font-family: monospace;
+  background-color: #f5f5f5;
+  min-height: 100px;
+}
+
+/* ===== No Questions Message ===== */
+.no-questions {
+  text-align: center;
+  color: #777;
+  font-size: 1rem;
+}
+
+/* ===== Buttons ===== */
+.modal-content > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.modal-content button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.modal-content button[disabled] {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.modal-content button:first-of-type {
+  background-color: #f44336;
+  color: white;
+}
+
+.modal-content button:first-of-type:hover {
+  background-color: #d32f2f;
+}
+
+.modal-content button:last-of-type {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.modal-content button:last-of-type:hover {
+  background-color: #4338ca;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 1.5rem;
+    max-width: 95%;
+  }
+
+  .modal-content > div:last-child {
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .modal-content button {
+    width: 100%;
+  }
+}
+/* ===== Buttons Container ===== */
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* ===== Button Style ===== */
+.modal-buttons button {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+/* Disabled Button */
+.modal-buttons button[disabled] {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Cancel Button */
+.modal-buttons .cancel-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.modal-buttons .cancel-btn:hover {
+  background-color: #d32f2f;
+}
+
+/* Submit Button */
+.modal-buttons .submit-btn {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.modal-buttons .submit-btn:hover {
+  background-color: #4338ca;
+}
+
+/* ===== Responsive Buttons ===== */
+@media (max-width: 768px) {
+  .modal-buttons {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .modal-buttons button {
+    width: 100%;
+  }
+}
+

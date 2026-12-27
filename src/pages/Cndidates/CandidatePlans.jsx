@@ -1,0 +1,114 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { Check } from 'lucide-react';
+import { API_URL } from '../../Api/config';
+import axios from '../../Api/apiClient';
+import useBackFromPayment from '../../utils/useBackFromPayment';
+import Loading from '../../Components/Common/Loading';
+
+const URL = `${API_URL}/api/careers/plan/`;
+const dateText = (value) => new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+const money = ({ amount, currency }) => new Intl.NumberFormat(undefined, {
+  style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+}).format(amount);
+
+const Feature = ({ children }) => <p className="plan-feature"><Check size={17} className="feature-check" aria-hidden="true" /> {children}</p>;
+
+function CandidatePlans() {
+  const [params, setParams] = useSearchParams();
+  const [payment] = useState(params.get('payment'));
+  const [plan, setPlan] = useState(null);
+  const [busy, setBusy] = useState(false);
+  useBackFromPayment(() => setBusy(false));
+  const [error, setError] = useState('');
+
+  const load = useCallback(async (refresh) => {
+    const { data } = await axios.get(URL, { params: refresh ? { refresh: 1 } : {} });
+    setPlan(data);
+    return data;
+  }, []);
+
+  useEffect(() => {
+    let stopped = false;
+    let timer;
+    const start = async (triesLeft) => {
+      try {
+        const data = await load(payment === 'done');
+        // Stripe can need a few seconds to confirm a payment.
+        if (payment === 'done' && !data.is_pro && triesLeft > 0 && !stopped) timer = setTimeout(() => start(triesLeft - 1), 3000);
+      } catch {
+        if (!stopped) setError('Could not load your plan. Please reload the page.');
+      }
+    };
+    start(5);
+    if (payment) setParams({}, { replace: true });
+    return () => { stopped = true; clearTimeout(timer); };
+    // Only once, when the page opens.
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const goTo = async (path) => {
+    setBusy(true);
+    setError('');
+    try {
+      const { data } = await axios.post(`${URL}${path}/`);
+      window.location.assign(data.url);
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'This did not work. Please try again.');
+      setBusy(false);
+    }
+  };
+
+  if (!plan) return error ? <div className="error-container" role="alert">{error}</div> : <Loading />;
+  const { is_pro: isPro, price } = plan;
+
+  return (
+    <>
+      <h1 className="wn-page-title">My Plan</h1>
+      {payment === 'done' && (
+        <p className="status-message" role="status">{isPro ? 'Payment received. Pro is active.' : 'Waiting for Stripe to confirm your payment...'}</p>
+      )}
+      {payment === 'cancelled' && !isPro && <p className="rc-note" role="status">You left the payment page. Nothing was charged.</p>}
+      {plan.on_hold && <p className="status-message status-error" role="alert">Your plan is on hold. Please contact support.</p>}
+      {['past_due', 'unpaid'].includes(plan.status) && (
+        <p className="status-message status-error" role="alert">Your last payment failed. Open &quot;Manage plan&quot; to update your card.</p>
+      )}
+      {error && <p className="error-message" role="alert">{error}</p>}
+      <div className="plans-grid rc-plans">
+        <div className={`plan-card ${isPro ? '' : 'plan-active'}`}>
+          {!isPro && <div className="current-plan-badge">CURRENT PLAN</div>}
+          <h3>Free</h3>
+          <p className="plan-description">Everything you need to find a job</p>
+          <p className="plan-price">Free</p>
+          <div className="plan-pricing">
+            <Feature>Search, save and apply without limits</Feature>
+            <Feature>Chat and video interviews</Feature>
+            <Feature>{plan.free_checks} resume checks a month</Feature>
+          </div>
+        </div>
+        <div className={`plan-card ${isPro ? 'plan-active' : ''}`}>
+          <div className={isPro ? 'current-plan-badge' : 'popular-badge'}>{isPro ? 'CURRENT PLAN' : 'MORE CHECKS'}</div>
+          <h3>Pro</h3>
+          <p className="plan-description">For an active job search</p>
+          {price && <p className="plan-price">{money(price)}<span> / {price.interval}</span></p>}
+          <div className="plan-pricing">
+            <Feature>Everything in Free</Feature>
+            <Feature>{plan.pro_checks} resume checks a month</Feature>
+            <Feature>Cancel at any time</Feature>
+          </div>
+          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.cancelled ? 'Ends' : 'Renews'} on {dateText(plan.ends)}</p>}
+          {plan.can_manage && plan.status !== 'canceled' ? (
+            <button type="button" className="subscribe-button" onClick={() => goTo('portal')} disabled={busy}>Manage plan</button>
+          ) : (
+            <button type="button" className="subscribe-button" onClick={() => goTo('checkout')} disabled={busy || !price}>
+              {busy ? 'Opening Stripe...' : 'Get Pro'}
+            </button>
+          )}
+          <p className="wn-muted rc-left">{price ? 'You pay on a secure Stripe page.' : 'Card payments are not set up on this site yet.'}</p>
+        </div>
+      </div>
+      <p className="wn-muted">{plan.left} of {plan.limit} resume checks left this month.</p>
+    </>
+  );
+}
+
+export default CandidatePlans;

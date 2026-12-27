@@ -1,0 +1,50 @@
+/* Resume check, candidate plans, and the on-screen code */
+.rc-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+.rc-layout .pf-card { overflow-wrap: anywhere; }
+.rc-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; color: var(--text); font-size: 14px; cursor: pointer; }
+.rc-consent input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--primary); }
+.rc-run { width: 100%; min-height: 46px; margin-top: 16px; }
+.rc-left { margin-top: 12px; font-size: 14px; }
+.rc-more { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; font-weight: 600; }
+.rc-note { margin: 14px 0; padding: 12px 14px; border-radius: 10px; background: var(--amber-soft); color: var(--amber-text); }
+.rc-note a { color: inherit; font-weight: 700; text-decoration: underline; }
+.rc-result__top { display: flex; align-items: center; gap: 22px; }
+.rc-result__top h2 { margin-bottom: 4px; font-size: 21px; }
+.rc-verdict { color: var(--primary); font-weight: 700; }
+.rc-score { display: grid; flex: none; place-items: center; width: 108px; height: 108px; border-radius: 50%; background: conic-gradient(var(--accent) var(--score), var(--line) 0); }
+.rc-score span { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--solid); color: var(--ink); font-size: 23px; font-weight: 800; }
+.rc-block { margin-top: 24px; }
+.rc-block h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 16px; }
+.rc-skills { display: flex; flex-wrap: wrap; gap: 8px; }
+.rc-skills li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 99px; background: var(--accent-soft); color: var(--ok-text); font-size: 14px; font-weight: 600; }
+.rc-skills .is-missing { background: var(--amber-soft); color: var(--amber-text); }
+.rc-list { display: grid; gap: 7px; padding-left: 20px; list-style: disc; }
+.rc-question { padding: 12px 0; border-top: 1px solid var(--line); }
+.rc-question summary { color: var(--ink); font-weight: 600; cursor: pointer; }
+.rc-question p { margin-top: 6px; color: var(--muted); }
+.rc-result > .wn-btn { margin-top: 24px; }
+.rc-earlier { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.rc-earlier:hover { color: var(--primary); }
+.rc-earlier small { display: block; color: var(--muted); font-size: 13px; }
+.rc-plans { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 360px)); margin-bottom: 20px; }
+@media (max-width: 900px) { .rc-layout { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .rc-result__top { flex-direction: column; align-items: flex-start; gap: 14px; } }
+
+.wn-code-notice { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 1300; display: flex; align-items: center; gap: 12px; max-width: 470px; margin-inline: auto; padding: 13px 14px; border: 2px solid var(--amber); border-radius: 14px; background: var(--solid); box-shadow: var(--shadow-lg); color: var(--ink); overflow-wrap: anywhere; }
+.wn-code-notice > svg { flex: none; color: var(--amber); }
+.wn-code-notice p { flex: 1; min-width: 0; font-size: 14.5px; }
+.wn-code-notice strong { font-size: 19px; letter-spacing: .08em; }
+.wn-code-notice button { display: flex; padding: 9px; border: 0; background: none; }
+
+/* Jobs near me */
+.near-me { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+.near-me__button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--field); color: var(--text); font-size: 14.5px; font-weight: 600; }
+.near-me__button:hover { border-color: var(--primary); }
+.near-me__button[aria-pressed="true"] { border-color: transparent; background: var(--fill); color: #fff; }
+.near-me__distance { min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--field); color: var(--text); }
+.near-me__error { color: var(--bad-text); font-size: 14px; }
+.near-me__note { margin-top: 6px; font-size: 13.5px; }
+.input-group .near-me__button { margin-top: 10px; }
+
+/* Tablets: room for the "Resume Check" link; the round picture still opens the account menu */
+@media (min-width: 961px) and (max-width: 1080px) { .wn-account .wn-account__name { display: none; } }

@@ -1,0 +1,2178 @@
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Darkened backdrop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Modal Container */
+.modal-container {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px; /* Desktop width */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease-in-out;
+}
+
+/* Modal Title */
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Modal Content */
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.modal-input {
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.modal-input:focus {
+  border-color: #007bff;
+}
+
+/* Modal Actions */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.modal-button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.modal-button.schedule {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.modal-button.schedule:hover {
+  background-color: #0056b3;
+}
+
+.modal-button.cancel {
+  background-color: #f1f1f1;
+  color: #333;
+}
+
+.modal-button.cancel:hover {
+  background-color: #d9d9d9;
+}
+
+.modal-button:active {
+  transform: scale(0.98);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modal-container {
+    max-width: 90%; /* Smaller width on mobile */
+    padding: 16px;
+  }
+
+  .modal-title {
+    font-size: 1.25rem;
+  }
+
+  .modal-input {
+    font-size: 0.9rem;
+  }
+
+  .modal-button {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-actions {
+    flex-direction: column; /* Stack buttons on small screens */
+    gap: 8px;
+  }
+
+  .modal-button {
+    width: 100%; /* Full-width buttons */
+  }
+}
+
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+.date-validation-error {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.modal-form {
+  width: 100%;
+}
+
+
+
+/* Main container styles */
+.schedules-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8f9fd;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.content-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.main-heading {
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+/* Drawer and sidebar styles */
+.drawer-toggle-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  background-color: #4361ee;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.drawer-icon {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawer-menu {
+  background-color: #f8f9fa !important;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.drawer-sidebar {
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Table styles */
+.table-container {
+  overflow-x: auto;
+  margin-top: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table-header {
+  background-color: #f8f9fa;
+}
+
+.table-header th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #e9ecef;
+  white-space: nowrap;
+}
+
+.table-row {
+  transition: background-color 0.2s;
+}
+
+.table-row:hover {
+  background-color: #f8f9fd;
+}
+
+.table-row td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057;
+}
+
+/* Status cell styles */
+.status-cell {
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-cell.upcoming {
+  color: #4361ee;
+}
+
+.status-cell.completed {
+  color: #10b981;
+}
+
+.status-cell.cancelled {
+  color: #ef4444;
+}
+
+.status-cell.pending {
+  color: #f59e0b;
+}
+
+/* Button styles */
+.start-button {
+  background-color: #4361ee;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.start-button:hover {
+  background-color: #3a56d4;
+}
+
+.view-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.view-button:hover {
+  background-color: #3d9140;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.accept-button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.accept-button:hover {
+  background-color: #0d9669;
+}
+
+.reject-button {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.reject-button:hover {
+  background-color: #dc2626;
+}
+
+.reschedule-button {
+  background-color: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.reschedule-button:hover {
+  background-color: #d97706;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-container {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.modal-title {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.modal-content {
+  margin-bottom: 24px;
+}
+
+.modal-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.modal-input:focus {
+  border-color: #4361ee;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-button.schedule {
+  background-color: #4361ee;
+  color: white;
+}
+
+.modal-button.schedule:hover {
+  background-color: #3a56d4;
+}
+
+.modal-button.cancel {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.modal-button.cancel:hover {
+  background-color: #d1d5db;
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+.date-validation-error {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.modal-form {
+  width: 100%;
+}
+
+/* Interview details in modal */
+.interview-details {
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.detail-label {
+  flex: 0 0 140px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.detail-value {
+  flex: 1;
+  color: #1f2937;
+}
+
+/* Loading and error states */
+.loading, .no-interviews, .error-message {
+  text-align: center;
+  margin: 40px 0;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.loading {
+  color: #4b5563;
+  background-color: #f3f4f6;
+}
+
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.no-interviews {
+  color: #4b5563;
+  background-color: #f3f4f6;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 16px;
+  }
+  
+  .content-wrapper {
+    padding: 20px;
+  }
+  
+  .main-heading {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header th,
+  .table-row td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .modal-container {
+    width: 95%;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content-wrapper {
+    padding: 16px;
+    margin-top: 60px;
+  }
+  
+  .main-heading {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .schedule-table {
+    font-size: 12px;
+  }
+  
+  .start-button,
+  .view-button,
+  .accept-button,
+  .reject-button,
+  .reschedule-button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  /* In small screens, hide some columns and show more relevant info */
+  .table-header th:nth-child(3),
+  .table-row td:nth-child(3) {
+    display: none;
+  }
+  
+  .modal-title {
+    font-size: 18px;
+  }
+  
+  .modal-input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .modal-button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-header th:nth-child(2),
+  .table-row td:nth-child(2) {
+    display: none;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+  }
+  
+  .detail-label {
+    margin-bottom: 4px;
+  }
+}
+
+/* Main container styles */
+.schedules-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f8f9fd;
+  position: relative;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.content-wrapper {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.main-heading {
+  color: #333;
+  font-size: 28px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+/* Drawer and sidebar styles */
+.drawer-toggle-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  background-color: #4361ee;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.drawer-icon {
+  width: 24px;
+  height: 24px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawer-menu {
+  background-color: #f8f9fa !important;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+.drawer-sidebar {
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Table styles */
+.table-container {
+  overflow-x: auto;
+  margin-top: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table-header {
+  background-color: #f8f9fa;
+}
+
+.table-header th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #495057;
+  border-bottom: 2px solid #e9ecef;
+  white-space: nowrap;
+}
+
+.table-row {
+  transition: background-color 0.2s;
+}
+
+.table-row:hover {
+  background-color: #f8f9fd;
+}
+
+.table-row td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #e9ecef;
+  color: #495057;
+}
+
+/* Status cell styles */
+.status-cell {
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-cell.upcoming {
+  color: #4361ee;
+}
+
+.status-cell.completed {
+  color: #10b981;
+}
+
+.status-cell.cancelled {
+  color: #ef4444;
+}
+
+.status-cell.pending {
+  color: #f59e0b;
+}
+
+.status-cell.accepted {
+  color: #10b981;
+}
+
+.status-cell.rejected {
+  color: #ef4444;
+}
+
+/* Button styles */
+.start-button {
+  background-color: #4361ee;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.start-button:hover {
+  background-color: #3a56d4;
+}
+
+.view-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.view-button:hover {
+  background-color: #3d9140;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.accept-button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.accept-button:hover {
+  background-color: #0d9669;
+}
+
+.reject-button {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.reject-button:hover {
+  background-color: #dc2626;
+}
+
+.reschedule-button {
+  background-color: #f59e0b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.reschedule-button:hover {
+  background-color: #d97706;
+}
+
+.cancel {
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.cancel:hover {
+  background-color: #4b5563;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-container {
+  background-color: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+.modal-title {
+  color: #333;
+  font-size: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.modal-content {
+  margin-bottom: 24px;
+}
+
+.modal-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.modal-input:focus {
+  border-color: #4361ee;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.1);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.modal-button {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal-button.schedule {
+  background-color: #4361ee;
+  color: white;
+}
+
+.modal-button.schedule:hover {
+  background-color: #3a56d4;
+}
+
+.modal-button.cancel {
+  background-color: #6b7280;
+  color: white;
+}
+
+.modal-button.cancel:hover {
+  background-color: #4b5563;
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed !important;
+}
+
+.date-validation-error {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.modal-form {
+  width: 100%;
+}
+
+/* Interview details in modal */
+.interview-details {
+  margin-bottom: 20px;
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+
+.detail-label {
+  flex: 0 0 140px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.detail-value {
+  flex: 1;
+  color: #1f2937;
+}
+
+/* Schedule modal specific styles */
+.date-picker-container {
+  margin-bottom: 20px;
+}
+
+.date-time-picker {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Loading and error states */
+.loading, .no-interviews, .error-message {
+  text-align: center;
+  margin: 40px 0;
+  padding: 20px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.loading {
+  color: #4b5563;
+  background-color: #f3f4f6;
+}
+
+.error-message {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.no-interviews {
+  color: #4b5563;
+  background-color: #f3f4f6;
+}
+
+/* Candidate view modal */
+.candidate-view-container {
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.candidate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  justify-content: flex-start;
+}
+
+.action-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #e5e7eb;
+  color: #4b5563;
+  margin-right:85px;
+}
+
+.action-button:hover {
+  background-color: #d1d5db;
+}
+
+.action-button.active {
+  background-color: #4361ee;
+  color: white;
+}
+
+.pending-button.active {
+  background-color: #f59e0b;
+}
+
+.accept-button.active {
+  background-color: #3f51b5;
+}
+
+.reject-button.active {
+  background-color: #ef4444;
+}
+
+.chat-button-c {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #4361ee;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.chat-button-c:hover {
+  background-color: #3a56d4;
+}
+
+.chat-button-c svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Schedule interview modal */
+.modal-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.modal-form input[type="datetime-local"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 16px;
+  }
+  
+  .content-wrapper {
+    padding: 20px;
+  }
+  
+  .main-heading {
+    font-size: 24px;
+  }
+  
+  .modal-button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header th,
+  .table-row td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .view-button,
+  .accept-button,
+  .reject-button {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .modal-container {
+    width: 95%;
+    padding: 16px;
+  }
+  
+  .detail-row {
+    flex-direction: column;
+  }
+  
+  .detail-label {
+    margin-bottom: 4px;
+    flex: initial;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal-button {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .candidate-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .action-button {
+    flex: 1 0 calc(50% - 8px);
+    margin: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .content-wrapper {
+    padding: 16px;
+    margin-top: 60px;
+  }
+  
+  .main-heading {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .schedule-table {
+    font-size: 12px;
+  }
+  
+  .start-button,
+  .view-button,
+  .accept-button,
+  .reject-button,
+  .reschedule-button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  
+  /* In small screens, hide some columns and show more relevant info */
+  .table-header th:nth-child(3),
+  .table-row td:nth-child(3) {
+    display: none;
+  }
+  
+  .modal-title {
+    font-size: 18px;
+  }
+  
+  .modal-input {
+    padding: 10px;
+    font-size: 14px;
+  }
+  
+  .candidate-actions {
+    gap: 4px;
+  }
+  
+  .action-button {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-header th:nth-child(2),
+  .table-row td:nth-child(2) {
+    display: none;
+  }
+  
+  .table-header th,
+  .table-row td {
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  
+  .modal-container {
+    padding: 12px;
+  }
+  
+  .detail-row {
+    margin-bottom: 8px;
+  }
+  
+  .candidate-actions {
+    flex-direction: column;
+  }
+  
+  .action-button {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  
+  .chat-button-c {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* Interview.css */
+.interview-room-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.interview-room-container header {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.interview-room-container button {
+  padding: 8px 16px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 20px;
+  transition: background-color 0.3s;
+}
+
+.interview-room-container button:hover {
+  background-color: #45a049;
+}
+
+.interview-room-container h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.myCallContainer {
+  flex: 1;
+  width: 100%;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #666;
+}
+
+.error {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #d32f2f;
+  background-color: #ffebee;
+  border-radius: 4px;
+  margin: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .interview-room-container header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px;
+  }
+
+  .interview-room-container button {
+    margin-bottom: 10px;
+    margin-right: 0;
+  }
+
+  .interview-room-container h1 {
+    font-size: 20px;
+  }
+}
+
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.modal-title {
+  font-size: 1.5em;
+  margin-bottom: 20px;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-label {
+  font-size: 1em;
+  margin-bottom: 5px;
+}
+
+.modal-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.date-validation-error {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.modal-button.schedule {
+  background-color: #28a745;
+  color: white;
+}
+
+.modal-button.schedule.disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+.modal-button.cancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+
+.interview-room-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1f2937;
+  overflow: hidden;
+}
+
+.myCallContainer {
+  width: 100%;
+  height: 100%;
+  background-color: #111827;
+}
+
+.back-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1100;
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-transform: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.back-button:hover {
+  background-color: #1e40af;
+}
+
+.back-button .MuiSvgIcon-root {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .myCallContainer {
+    height: calc(100vh - 60px);
+    margin-top: 60px;
+  }
+
+  .back-button {
+    top: 10px;
+    left: 10px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .back-button {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+  }
+}
+
+
+
+.schedules-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+  margin-top:90px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  margin-left: 250px;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.main-heading {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header th {
+  background-color: #0e3a78;
+  color: #ffffff;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.table-row td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.status-cell {
+  font-weight: 500;
+}
+
+.status-cell.upcoming {
+  color: #2563eb;
+}
+
+.status-cell.ongoing {
+  color: #d97706;
+}
+
+.status-cell.completed {
+  color: #16a34a;
+}
+
+.status-cell.you-missed,
+.status-cell.rejected,
+.status-cell.canceled {
+  color: #dc2626;
+}
+
+.status-cell.selected {
+  color: #16a34a;
+}
+
+.start-button {
+  padding: 6px 12px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.start-button:hover {
+  background-color: #1e40af;
+}
+
+.view-button:hover {
+  background-color: #45a049;
+}
+
+.drawer-toggle-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.drawer-icon {
+  width: 24px;
+  height: 24px;
+  fill: #ffffff;
+}
+
+.drawer-menu {
+  background-color: #1f2937;
+}
+
+.drawer-sidebar {
+  width: 250px;
+  height: 100%;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.pagination .MuiButton-root {
+  background-color: #2563eb;
+  color: #ffffff;
+  margin: 0 5px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.pagination .MuiButton-outlined {
+  background-color: #ffffff;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+
+.pagination .MuiButton-root:hover {
+  background-color: #1e40af;
+}
+
+.pagination .MuiButton-outlined:hover {
+  background-color: #e6f0ff;
+}
+
+.pagination .MuiButton-root.Mui-disabled {
+  background-color: #d1d5db;
+  color: #6b7280;
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+  }
+
+  .main-heading {
+    font-size: 1.5rem;
+  }
+
+  .table-header th,
+  .table-row td {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+
+  .start-button,
+  .view-button {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+
+  .pagination .MuiButton-root {
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    margin: 0 3px;
+  }
+}
+
+/* Base styles for the interview room wrapper */
+.interview-room-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Back button styles */
+.back-button {
+  margin: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  text-transform: none;
+  border-radius: 4px;
+  background-color: #1e3a8a;
+  color: white;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.back-button:hover {
+  background-color: #3b82f6;
+  transform: scale(1.05);
+}
+
+.back-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Video call container styles */
+.myCallContainer {
+  width: 100%;
+  height: calc(100vh - 4rem); /* Adjust for button and padding */
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Tablet screens (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  .interview-room-wrapper {
+    padding: 0.5rem;
+  }
+
+  .back-button {
+    margin: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .myCallContainer {
+    height: calc(100vh - 3rem); /* Adjust for smaller button */
+  }
+}
+
+/* Mobile screens (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  .interview-room-wrapper {
+    padding: 0.25rem;
+  }
+
+  .back-button {
+    margin: 0.25rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .myCallContainer {
+    height: calc(100vh - 2.5rem); /* Adjust for smaller button */
+    border-radius: 4px;
+  }
+}
+
+/* Ensure no overflow on very small screens */
+@media screen and (max-height: 500px) {
+  .myCallContainer {
+    height: calc(100vh - 2rem);
+  }
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.pagination-button {
+  min-width: 36px;
+}
+
+
+/* UniqueInterviewCallModal.css */
+.unique-interview-modal-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 10px;
+  backdrop-filter: blur(2px);
+}
+
+.unique-interview-modal-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 25px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.unique-interview-spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.unique-interview-spinner-outer {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.unique-interview-spinner-inner {
+  width: 30px;
+  height: 30px;
+  border: 4px solid #e9ecef;
+  border-top: 4px solid #28a745;
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite reverse;
+}
+
+.unique-interview-button-group {
+  display: flex;
+  gap: 15px;
+}
+
+.unique-accept-button {
+  background-color: #28a745;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.unique-accept-button:hover {
+  background-color: #218838;
+  transform: translateY(-1px);
+}
+
+.unique-reject-button {
+  background-color: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.unique-reject-button:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .unique-interview-modal-content {
+    max-width: 90%;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .unique-interview-spinner-outer {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+  }
+
+  .unique-interview-spinner-inner {
+    width: 24px;
+    height: 24px;
+    border-width: 3px;
+  }
+
+  .unique-accept-button,
+  .unique-reject-button {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .unique-interview-button-group {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .unique-interview-modal-content {
+    padding: 15px;
+  }
+
+  .unique-interview-button-group {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .unique-accept-button,
+  .unique-reject-button {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .unique-interview-spinner-container {
+    margin-bottom: 15px;
+  }
+}
+
+
+
+
+
+
+
+
+
+.status-cell {
+  text-align: center;
+}
+
+.status-cell p {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.status-cell.accepted {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+
+.status-cell.selected {
+  background-color: #28a745; /* Green */
+  color: white;
+}
+
+.status-cell.rejected {
+  background-color: #dc3545; /* Red */
+  color: white;
+}
+
+.status-cell.canceled {
+  background-color: #6c757d; /* Gray */
+  color: white;
+}
+
+.status-cell.you-missed {
+  background-color: #ffc107; /* Yellow */
+  color: black;
+}
+
+.status-cell.completed {
+  background-color: #17a2b8; /* Cyan */
+  color: white;
+}
+
+.status-cell.upcoming {
+  background-color: transparent; /* No background for buttons */
+}
+
+.start-button {
+  padding: 4px 12px;
+  background-color: #007bff; /* Blue */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.start-button:hover {
+  background-color: #0056b3;
+}
+
+.interview-attended {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #28a745; /* Green, same as Accepted */
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.accept-button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.reject-button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+
+
+.schedules-container {
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.personally-main-heading {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  color: red;
+  margin: 10px 0;
+  padding: 10px;
+  background-color: #ffeeee;
+  border-radius: 4px;
+}
+
+.loading,
+.no-interviews {
+  text-align: center;
+  margin: 40px 0;
+  color: #666;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header th {
+  background-color: #f4f4f4;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+.table-row td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.status-cell.upcoming {
+  color: #2196F3;
+}
+
+.status-cell.completed {
+  color: #4CAF50;
+}
+
+.status-cell.you-missed {
+  color: #f44336;
+}
+
+.status-cell.accepted {
+  color: #4CAF50;
+}
+
+.status-cell.rejected {
+  color: #f44336;
+}
+
+.start-button {
+  padding: 6px 12px;
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.accept-button {
+  padding: 6px 12px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.reject-button {
+  padding: 6px 12px;
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.drawer-toggle-button {
+  padding: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.drawer-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.drawer-menu {
+  width: 250px;
+}
