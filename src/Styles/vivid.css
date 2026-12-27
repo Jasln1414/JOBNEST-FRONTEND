@@ -93,6 +93,9 @@ html[data-dark] .swal2-confirm { background: var(--fill) !important; }
 html[data-dark] .swal2-cancel { border: 1px solid var(--line-strong) !important; background: var(--ghost) !important; }
 html[data-dark] .Toastify__toast { border: 1px solid var(--line-strong); border-radius: 12px; background: var(--solid); color: #fff; }
 html[data-dark] .ant-dropdown .ant-dropdown-menu { border: 1px solid var(--line-strong); background: var(--solid); }
+html[data-dark] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item, html[data-dark] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item a { color: var(--ink); }
+html[data-dark] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item:hover { background: var(--primary-soft); }
+html[data-dark] .ant-dropdown .ant-dropdown-menu .ant-dropdown-menu-item-divider { background: var(--line-strong); }
 html[data-dark] .EZDrawer .EZDrawer__container { background: var(--solid) !important; }
 html[data-dark] .recharts-text { fill: var(--muted); }
 html[data-dark] .recharts-cartesian-grid line { stroke: rgba(255, 255, 255, .16); }

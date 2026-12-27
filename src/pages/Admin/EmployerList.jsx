@@ -185,11 +185,11 @@ function EmployerList() {
                                                 {employer.is_approved_by_admin ? 'Approved' : 'Approve'}
                                             </button>
                                             <button
-                                                className={`el-reject-button ${!employer.is_approved_by_admin && employer.is_approved_by_admin !== null ? 'rejected' : ''}`}
+                                                className="el-reject-button"
                                                 onClick={() => handleApproval(employer.id, 'reject')}
                                                 aria-label={`Reject employer ${employer.user_name || 'N/A'}`}
                                             >
-                                                {!employer.is_approved_by_admin && employer.is_approved_by_admin !== null ? 'Rejected' : 'Reject'}
+                                                Reject
                                             </button>
                                         </td>
                                     </tr>
