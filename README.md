@@ -6,9 +6,9 @@
 
 ![React 18](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white) ![Vite 6](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white) ![Django 4.2](https://img.shields.io/badge/Django-4.2-092E20?logo=django&logoColor=white) ![PostgreSQL database](https://img.shields.io/badge/PostgreSQL-database-4169E1?logo=postgresql&logoColor=white) ![Stripe payments](https://img.shields.io/badge/Stripe-payments-635BFF?logo=stripe&logoColor=white)
 
-[Watch the demo](https://cdn.jsdelivr.net/gh/Jasln1414/JOBNEST-FRONTED@main/docs/worknest-demo.mp4) · [Read the guide (PDF)](docs/worknest-guide.pdf) · [Backend code](https://github.com/Jasln1414/JOBNEST-BACKEND-API)
+[Watch the demo](https://cdn.jsdelivr.net/gh/Jasln1414/JOBNEST-FRONTEND@main/docs/worknest-demo.mp4) · [Read the guide (PDF)](docs/worknest-guide.pdf) · [Backend code](https://github.com/Jasln1414/JOBNEST-BACKEND-API)
 
-[![Moving preview of WorkNest](docs/demo-preview.gif)](https://cdn.jsdelivr.net/gh/Jasln1414/JOBNEST-FRONTED@main/docs/worknest-demo.mp4)
+[![Moving preview of WorkNest](docs/demo-preview.gif)](https://cdn.jsdelivr.net/gh/Jasln1414/JOBNEST-FRONTEND@main/docs/worknest-demo.mp4)
 
 </div>
 
