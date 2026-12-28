@@ -5,12 +5,14 @@ export const initialValues = {
     website_link:"",
     headquarters:"",
     industry:"",
+    company_type:"",
     about:"",
     address:"",
 
 }
 
 export const ProfileValidationSchema = Yup.object().shape({
+    company_type: Yup.string().required('Choose the company type'),
     phone: Yup.string()
         .matches(/^[1-9]\d{9}$/, 'Phone number must be exactly 10 digits and should not start with 0')
         .required('Required'),
@@ -24,7 +26,7 @@ export const ProfileValidationSchema = Yup.object().shape({
         .required('Required'),
     about: Yup.string()
         .min(20, 'About must be at least 20 characters')
-        .max(2000, 'About must be at most 200 characters')
+        .max(2000, 'About must be at most 2000 characters')
         .required('Required'),
 
     address: Yup.string()

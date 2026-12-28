@@ -36,7 +36,6 @@ function AdminJobDetail() {
       });
 
       if (response.status === 200) {
-        console.log('Job data:', response.data); // Log the job data
         setJobData(response.data);
       }
     } catch (error) {

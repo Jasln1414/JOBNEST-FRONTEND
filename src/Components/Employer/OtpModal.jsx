@@ -33,7 +33,6 @@ const OtpModal = ({ isOpen, closeModal, email, onOtpSuccess }) => {
     setLoading(true);
 
     try {
-      console.log("Sending OTP verification request...");
       const response = await EmployerVerifyOtpApi({ otp, email });
 
       if (response.success) {
@@ -62,7 +61,6 @@ const OtpModal = ({ isOpen, closeModal, email, onOtpSuccess }) => {
     setResendDisabled(true);
 
     try {
-      console.log("Sending OTP resend request...");
       const response = await ResendOtpApi({ email });
 
       if (response.success) {

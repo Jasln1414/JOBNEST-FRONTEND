@@ -15,7 +15,6 @@ class NotificationService {
     };
     
     this.socket.onclose = () => {
-      console.log('Notification WebSocket closed. Reconnecting...');
       setTimeout(() => this.connect(), 1000);
     };
     

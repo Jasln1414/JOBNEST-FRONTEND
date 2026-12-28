@@ -1,3 +1,4 @@
+import safeLink from '../../../utils/safeLink';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
@@ -666,7 +667,7 @@ const CandidateView = ({ selectedJob, current, questions: initialQuestions = [],
             <span className="info-label">LinkedIn:</span>
             <p className="info-value">
               {current.candidate?.linkedin ? (
-                <a href={current.candidate.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+                <a href={safeLink(current.candidate.linkedin)} target="_blank" rel="noopener noreferrer" className="link">
                   {current.candidate.linkedin}
                 </a>
               ) : (
@@ -678,7 +679,7 @@ const CandidateView = ({ selectedJob, current, questions: initialQuestions = [],
             <span className="info-label">GitHub:</span>
             <p className="info-value">
               {current.candidate?.github ? (
-                <a href={current.candidate.github} target="_blank" rel="noopener noreferrer" className="link">
+                <a href={safeLink(current.candidate.github)} target="_blank" rel="noopener noreferrer" className="link">
                   {current.candidate.github}
                 </a>
               ) : (
@@ -709,7 +710,7 @@ const CandidateView = ({ selectedJob, current, questions: initialQuestions = [],
               <div className="info-item" key={index}>
                 <span className="info-label">{link.name || `Link ${index + 1}`}</span>
                 <p className="info-value">
-                  <a href={link.url} target="_blank" rel="noopener noreferrer" className="link">
+                  <a href={safeLink(link.url)} target="_blank" rel="noopener noreferrer" className="link">
                     {link.url}
                   </a>
                 </p>

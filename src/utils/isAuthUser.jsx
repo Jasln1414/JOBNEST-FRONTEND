@@ -15,14 +15,9 @@ const updateUserToken = async () => {
 };
 
 const isAuthUser = async () => {
-    console.log('Starting authentication check...');
     const accessToken = localStorage.getItem("access");
     const refreshToken = localStorage.getItem("refresh");
 
-    console.log('Stored Tokens:', {
-        access: !!accessToken,
-        refresh: !!refreshToken
-    });
 
     if (!accessToken || !refreshToken) {
         console.warn('No tokens found');
@@ -33,13 +28,6 @@ const isAuthUser = async () => {
         const currentTime = Date.now() / 1000;
         let decoded = jwtDecode(accessToken);
 
-        console.log('Token Decode Details:', {
-            name: decoded.name,
-            user_id: decoded.user_id,
-            exp: new Date(decoded.exp * 1000),
-            current: new Date(),
-            isExpired: decoded.exp <= currentTime
-        });
 
         if (decoded.exp > currentTime) {
             return {
@@ -49,7 +37,6 @@ const isAuthUser = async () => {
             };
         }
 
-        console.log('Token expired, attempting refresh');
         return await updateUserToken();
 
     } catch (error) {

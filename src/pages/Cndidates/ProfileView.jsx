@@ -1,3 +1,4 @@
+import safeLink from '../../utils/safeLink';
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -101,8 +102,8 @@ function Profile() {
             <ul>
               <ProfileFact icon={Mail} label="Email" value={profileData.email} href={`mailto:${profileData.email}`} />
               <ProfileFact icon={Phone} label="Phone" value={profileData.phone} href={`tel:${profileData.phone}`} />
-              <ProfileFact icon={Linkedin} label="LinkedIn" value={shortLink(profileData.linkedin)} href={profileData.linkedin} />
-              <ProfileFact icon={Github} label="GitHub" value={shortLink(profileData.github)} href={profileData.github} />
+              <ProfileFact icon={Linkedin} label="LinkedIn" value={shortLink(profileData.linkedin)} href={safeLink(profileData.linkedin)} />
+              <ProfileFact icon={Github} label="GitHub" value={shortLink(profileData.github)} href={safeLink(profileData.github)} />
             </ul>
           </section>
           <section className="wn-card pf-card">

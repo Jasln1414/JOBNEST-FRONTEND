@@ -1,3 +1,4 @@
+import safeLink from '../../../utils/safeLink';
 import { API_URL } from '../../../Api/config';
 import React, { useState, useEffect } from 'react';
 import axios from '../../../Api/apiClient';
@@ -556,7 +557,7 @@ const CandidateView = ({ current, selectedJob, fetchJobDetails, onClose }) => {
                 <label>LinkedIn</label>
                 <div className="cv-info-value">
                   {current.candidate?.linkedin ? (
-                    <a href={current.candidate.linkedin} target="_blank" rel="noopener noreferrer" className="cv-link">
+                    <a href={safeLink(current.candidate.linkedin)} target="_blank" rel="noopener noreferrer" className="cv-link">
                       {current.candidate.linkedin}
                     </a>
                   ) : (
@@ -569,7 +570,7 @@ const CandidateView = ({ current, selectedJob, fetchJobDetails, onClose }) => {
                 <label>GitHub</label>
                 <div className="cv-info-value">
                   {current.candidate?.github ? (
-                    <a href={current.candidate.github} target="_blank" rel="noopener noreferrer" className="cv-link">
+                    <a href={safeLink(current.candidate.github)} target="_blank" rel="noopener noreferrer" className="cv-link">
                       {current.candidate.github}
                     </a>
                   ) : (
@@ -603,7 +604,7 @@ const CandidateView = ({ current, selectedJob, fetchJobDetails, onClose }) => {
                   <div className="cv-form-group" key={index}>
                     <label>{link.name || `Link ${index + 1}`}</label>
                     <div className="cv-info-value">
-                      <a href={link.url} target="_blank" rel="noopener noreferrer" className="cv-link">
+                      <a href={safeLink(link.url)} target="_blank" rel="noopener noreferrer" className="cv-link">
                         {link.url}
                       </a>
                     </div>

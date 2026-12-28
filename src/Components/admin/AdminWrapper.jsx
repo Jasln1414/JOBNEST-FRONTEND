@@ -48,7 +48,6 @@ function AdminWrapper() {
         })
       );
     } catch (error) {
-      console.log(error);
     }
   };
 

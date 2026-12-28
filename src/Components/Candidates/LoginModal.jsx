@@ -569,7 +569,6 @@ function CandidateLogin({ isOpen, onClose, switchToSignup }) {
                       GoogleTestlogin(credentialResponse.credential);
                     }}
                     onError={() => {
-                      console.log("Google Login Failed");
                       toast.error("Google login failed.", {
                         position: "top-center",
                         autoClose: 5000,

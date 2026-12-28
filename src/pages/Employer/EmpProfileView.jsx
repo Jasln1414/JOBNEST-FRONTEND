@@ -1,3 +1,4 @@
+import safeLink from '../../utils/safeLink';
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -74,6 +75,7 @@ function EmployerProfileView() {
     ['website', website],
     ['headquarters', profileData.headquarters],
     ['industry', profileData.industry],
+    ['company type', profileData.company_type],
     ['address', profileData.address],
     ['company description', profileData.about],
   ];
@@ -104,7 +106,7 @@ function EmployerProfileView() {
             <ul>
               <ProfileFact icon={Mail} label="Email" value={profileData.user_email} href={`mailto:${profileData.user_email}`} />
               <ProfileFact icon={Phone} label="Phone" value={profileData.phone} href={`tel:${profileData.phone}`} />
-              <ProfileFact icon={Globe} label="Website" value={website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} href={website} />
+              <ProfileFact icon={Globe} label="Website" value={website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} href={safeLink(website)} />
             </ul>
           </section>
         </div>
@@ -120,6 +122,7 @@ function EmployerProfileView() {
             <h2>Company details</h2>
             <ul>
               <ProfileFact icon={Factory} label="Industry" value={profileData.industry} />
+              <ProfileFact icon={Factory} label="Company type" value={profileData.company_type} />
               <ProfileFact icon={Landmark} label="Headquarters" value={profileData.headquarters} />
               <ProfileFact icon={MapPin} label="Address" value={profileData.address} />
             </ul>

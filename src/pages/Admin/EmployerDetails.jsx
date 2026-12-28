@@ -1,3 +1,4 @@
+import safeLink from '../../utils/safeLink';
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
@@ -73,7 +74,6 @@ function Edetails() {
                     }))
                 }));
                 setRender(!render);
-                console.log('Status update successful:', response.data);
                 setError(null);
                 setStatusMessage({
                     text: `Employer ${action === 'block' ? 'blocked' : 'unblocked'} successfully`,
@@ -148,14 +148,15 @@ function Edetails() {
                             <p><span className="label">Phone:</span> {employer.phone}</p>
                             <p><span className="label">Headquarters:</span> {employer.headquarters}</p>
                             <p><span className="label">Website:</span>
-                                <a className="link" href={employer.website_link} target="_blank" rel="noopener noreferrer">
+                                <a className="link" href={safeLink(employer.website_link)} target="_blank" rel="noopener noreferrer">
                                     {employer.website_link}
                                 </a>
                             </p>
                         </div>
                         <div className="info-section">
                             <p><span className="label">Industry:</span> {employer.industry}</p>
-                            <p><span className="label">Date Joined:</span> {new Date(employer.user.date_joined).toLocaleDateString()}</p>
+                            <p><span className="label">Company type:</span> {employer.company_type || 'Not chosen yet'}</p>
+                            <p><span className="label">Date Joined:</span> {employer.user.date_joined ? new Date(employer.user.date_joined).toLocaleDateString() : "-"}</p>
                             <p><span className="label">Last Login:</span> {employer.user.last_login ? new Date(employer.user.last_login).toLocaleString() : 'Never'}</p>
                             <p><span className="label">Status:</span> {employer.user.is_active ? "Active" : "Inactive"}</p>
                         </div>
@@ -224,4 +225,4 @@ function Edetails() {
     );
 }
 
-export default Edetails;
+export default Edetails;

@@ -148,14 +148,11 @@ const LoginModal = ({ isOpen, onClose, switchToSignup }) => {
         }
 
         // Log profile completion status
-        console.log("Google login - User data completed:", user_data?.completed);
 
         // Navigate based on profile completion
         if (user_data?.completed !== true) {
-          console.log("Navigating to profile creation");
           navigate('/employer/profile_creation/');
         } else {
-          console.log("Navigating to employer home");
           navigate('/employer/EmpHome/');
         }
 
@@ -278,7 +275,6 @@ const LoginModal = ({ isOpen, onClose, switchToSignup }) => {
                 GoogleTestlogin(credentialResponse.credential);
               }}
               onError={() => {
-                console.log('Google Login Failed');
                 setFormError('Google login failed.');
                 Swal.fire({
                   icon: 'error',

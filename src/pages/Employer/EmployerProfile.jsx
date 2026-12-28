@@ -1,4 +1,5 @@
 
+import { COMPANY_TYPES } from '../../utils/companyTypes';
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
@@ -122,6 +123,7 @@ function EmpProfileCreation() {
     formData.append('website_link', values.website_link || '');
     formData.append('headquarters', values.headquarters || '');
     formData.append('industry', values.industry || '');
+    formData.append('company_type', values.company_type || '');
     formData.append('address', values.address || '');
     formData.append('about', values.about || '');
     formData.append('completed', 'true');
@@ -130,8 +132,6 @@ function EmpProfileCreation() {
     }
 
     try {
-      console.log('Profile Creation - Token:', token ? 'Present' : 'Missing');
-      console.log('Sending Profile Creation:', Object.fromEntries(formData));
 
       const response = await axios.post(`${baseURL}/api/account/user/emp_profile_creation/`, formData, {
         headers: {
@@ -144,7 +144,6 @@ function EmpProfileCreation() {
       });
 
       if (response.status === 200) {
-        console.log('Profile Creation Response:', response.data);
         dispatch(
           set_Authentication({
             ...authentication_user,
@@ -299,6 +298,18 @@ function EmpProfileCreation() {
                               />
                             </label>
                             <ErrorMessage name="industry" component="div" className="error-message" />
+                          </div>
+                        </div>
+                        <div className="form-row">
+                          <div className="form-group full-width">
+                            <label className="wn-label">
+                              Company Type
+                              <Field as="select" name="company_type" className={`form-input ${errors.company_type && touched.company_type ? 'input-error' : ''}`}>
+                                <option value="">Choose one</option>
+                                {COMPANY_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                              </Field>
+                            </label>
+                            <ErrorMessage name="company_type" component="div" className="error-message" />
                           </div>
                         </div>
                         <div className="form-row">

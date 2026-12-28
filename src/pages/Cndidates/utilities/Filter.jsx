@@ -542,13 +542,16 @@
 
 
 
-import { splitSalary, yearlySalary } from '../../../utils/salary';
+import { splitSalary, yearlyLakhs } from '../../../utils/salary';
+import { COMPANY_TYPES } from '../../../utils/companyTypes';
 import React, { useState, useEffect, useRef } from 'react';
 import { FiFilter, FiChevronDown, FiCheck, FiX, FiRefreshCw } from 'react-icons/fi';
 import { parseISO, isValid, subDays } from 'date-fns'; // For robust date handling
 
 
 // Helper function to parse date strings
+const MAX_LAKHS = 50;
+
 const parseDate = (dateStr) => {
   if (!dateStr) return null;
   try {
@@ -603,6 +606,10 @@ export const applyAdvancedFilters = (currentFilters = {}, jobData = []) => {
   }
 
   // Experience filtering
+  if (currentFilters.companyType) {
+    filteredResults = filteredResults.filter((job) => job.company_type === currentFilters.companyType);
+  }
+
   if (currentFilters.experience) {
     filteredResults = filteredResults.filter((job) => job.experience === currentFilters.experience);
   }
@@ -611,7 +618,7 @@ export const applyAdvancedFilters = (currentFilters = {}, jobData = []) => {
   if (currentFilters.jobmode) {
     const filterValue = currentFilters.jobmode.toLowerCase().replace(/[\s-]+/g, '');
     filteredResults = filteredResults.filter((job) => {
-      if (!job.jobmode) return true;
+      if (!job.jobmode) return false;
       const jobMode = job.jobmode.toLowerCase().replace(/[\s-]+/g, '');
       switch (filterValue) {
         case 'remote':
@@ -635,15 +642,11 @@ export const applyAdvancedFilters = (currentFilters = {}, jobData = []) => {
 
   // Salary filtering
   if (currentFilters.salary && currentFilters.salary > 0) {
-    const isHourly = currentFilters.salaryType === 'hourly';
-    const minSalary = Number(currentFilters.salary);
-    const minSalaryUSD = isHourly ? minSalary * 40 * 52 : minSalary * 1000;
-
+    const wanted = Number(currentFilters.salary);
     filteredResults = filteredResults.filter((job) => {
-      if (!job.lpa) return true;
-
-      const [from] = splitSalary(job.lpa);
-      return yearlySalary(from) >= minSalaryUSD;
+      // The top of the range decides: "4 - 8 LPA" can pay 6. Jobs without a salary cannot be compared.
+      const [from, to] = splitSalary(job.lpa);
+      return Math.max(yearlyLakhs(from), yearlyLakhs(to)) >= wanted;
     });
   }
 
@@ -661,7 +664,6 @@ function QuickFilterDropdowns({
   const [activeFilterCount, setActiveFilterCount] = useState(0);
   const [salaryValue, setSalaryValue] = useState(filters.salary || 0);
   const [tempSalaryValue, setTempSalaryValue] = useState(salaryValue);
-  const [salaryType, setSalaryType] = useState(filters.salaryType || 'annual');
   const [isDragging, setIsDragging] = useState(false);
   const dropdownContainerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -681,6 +683,15 @@ function QuickFilterDropdowns({
         { label: 'Remote', value: 'Remote' },
         { label: 'On Site', value: 'On Site' },
         { label: 'Hybrid', value: 'Hybrid' },
+      ],
+    },
+    {
+      key: 'companyType',
+      label: 'Company Type',
+      tooltip: 'Filter by the kind of company',
+      options: [
+        { label: 'Any Company', value: '' },
+        ...COMPANY_TYPES.map((type) => ({ label: type, value: type })),
       ],
     },
     {
@@ -736,7 +747,7 @@ function QuickFilterDropdowns({
 
   useEffect(() => {
     const count = Object.entries(filters).filter(
-      ([key, value]) => key !== 'salaryType' && value !== '' && value !== undefined && value !== 0
+      ([, value]) => value !== '' && value !== undefined && value !== 0
     ).length;
     setActiveFilterCount(count);
   }, [filters]);
@@ -762,10 +773,7 @@ function QuickFilterDropdowns({
       setSalaryValue(filters.salary);
       setTempSalaryValue(filters.salary);
     }
-    if (filters.salaryType) {
-      setSalaryType(filters.salaryType);
-    }
-  }, [filters.salary, filters.salaryType]);
+  }, [filters.salary]);
 
   const handleDropdownChange = (key, value) => {
     const newFilters = { ...filters, [key]: value };
@@ -782,15 +790,7 @@ function QuickFilterDropdowns({
   const handleSalaryChangeEnd = () => {
     setIsDragging(false);
     setSalaryValue(tempSalaryValue);
-    const newFilters = { ...filters, salary: tempSalaryValue, salaryType };
-    setFilters(newFilters);
-  };
-
-  const handleSalaryTypeChange = (type) => {
-    setSalaryType(type);
-    setSalaryValue(0);
-    setTempSalaryValue(0);
-    const newFilters = { ...filters, salary: 0, salaryType: type };
+    const newFilters = { ...filters, salary: tempSalaryValue };
     setFilters(newFilters);
   };
 
@@ -824,8 +824,7 @@ function QuickFilterDropdowns({
     setOpenDropdown(null);
   };
 
-  const formatSalary = (value) =>
-    salaryType === 'hourly' ? `$${Number(value).toFixed(1)}/Hour` : `$${Number(value).toLocaleString('en-US')}K`;
+  const formatSalary = (value) => (Number(value) ? `₹${value} LPA or more` : 'Any salary');
 
   return (
     <div className="qf" ref={dropdownContainerRef}>
@@ -859,30 +858,22 @@ function QuickFilterDropdowns({
               </div>
               {filter.isSalary ? (
                 <div className="qf-salary">
-                  <div className="qf-salary__types">
-                    <button type="button" className={salaryType === 'annual' ? 'is-active' : ''} onClick={() => handleSalaryTypeChange('annual')}>
-                      Annual ($K)
-                    </button>
-                    <button type="button" className={salaryType === 'hourly' ? 'is-active' : ''} onClick={() => handleSalaryTypeChange('hourly')}>
-                      Hourly ($/Hour)
-                    </button>
-                  </div>
                   <strong>{formatSalary(tempSalaryValue)}</strong>
                   <input
                     type="range"
                     min="0"
-                    max={salaryType === 'hourly' ? 100 : 150}
-                    step={salaryType === 'hourly' ? 0.5 : 1}
+                    max={MAX_LAKHS}
+                    step={1}
                     value={tempSalaryValue}
                     onChange={handleSalaryChange}
                     onMouseUp={handleSalaryChangeEnd}
                     onTouchEnd={handleSalaryChangeEnd}
                     onKeyUp={handleSalaryChangeEnd}
-                    aria-label="Minimum salary"
+                    aria-label="Minimum salary in lakhs per year"
                   />
                   <div className="qf-salary__range">
-                    <span>{formatSalary(0)}</span>
-                    <span>{formatSalary(salaryType === 'hourly' ? 100 : 150)}</span>
+                    <span>Any</span>
+                    <span>₹{MAX_LAKHS} LPA</span>
                   </div>
                 </div>
               ) : (

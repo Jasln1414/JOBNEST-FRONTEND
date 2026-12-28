@@ -1,3 +1,4 @@
+import safeLink from '../../utils/safeLink';
 import salaryText from '../../utils/salaryText';
 import StatusTag from '../../Components/Common/StatusTag';
 import { API_URL } from '../../Api/config';
@@ -93,7 +94,6 @@ function Cdetails() {
                     user: { ...prev.user, is_active: action === 'unblock' }
                 }));
                 setRender(!render);
-                console.log('Status update successful:', response.data);
                 setError(null);
             }
         } catch (error) {
@@ -170,12 +170,12 @@ function Cdetails() {
                         </div>
                         <div className="info-section">
                             <p><span className="label">Linkedin:</span>
-                                <a className="link" href={candidate.linkedin} target="_blank" rel="noopener noreferrer">
+                                <a className="link" href={safeLink(candidate.linkedin)} target="_blank" rel="noopener noreferrer">
                                     {candidate.linkedin}
                                 </a>
                             </p>
                             <p><span className="label">Github:</span>
-                                <a className="link" href={candidate.github} target="_blank" rel="noopener noreferrer">
+                                <a className="link" href={safeLink(candidate.github)} target="_blank" rel="noopener noreferrer">
                                     {candidate.github}
                                 </a>
                             </p>
@@ -183,7 +183,7 @@ function Cdetails() {
                         </div>
                     </div>
                     <div className="date-section">
-                        <p><span className="label">Date Joined:</span> {new Date(candidate.user.date_joined).toLocaleDateString()}</p>
+                        <p><span className="label">Date Joined:</span> {candidate.user.date_joined ? new Date(candidate.user.date_joined).toLocaleDateString() : "-"}</p>
                        
                     </div>
                 </div>
@@ -271,4 +271,4 @@ function Cdetails() {
     );
 }
 
-export default Cdetails;
+export default Cdetails;

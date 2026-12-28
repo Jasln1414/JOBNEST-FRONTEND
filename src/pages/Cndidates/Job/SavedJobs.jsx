@@ -148,6 +148,7 @@ function SavedJobs() {
                                         jobmode={savedJob.job.jobmode}
                                         jobtype={savedJob.job.jobtype}
                                         location={savedJob.job.location}
+                                        companyType={savedJob.job.company_type}
                                         salary={savedJob.job.lpa}
                                     />
                                     <div className="job-card-actions">

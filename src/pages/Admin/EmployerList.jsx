@@ -89,15 +89,6 @@ function EmployerList() {
                 confirmButtonText: 'OK'
             });
             
-            if (error.response) {
-                console.log("Error Response Data:", error.response.data);
-                console.log("Error Status Code:", error.response.status);
-                console.log("Error Headers:", error.response.headers);
-            } else if (error.request) {
-                console.log("Error Request:", error.request);
-            } else {
-                console.log("Error Message:", error.message);
-            }
         } finally {
             setIsLoading(false);
         }

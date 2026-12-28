@@ -7,12 +7,10 @@ function JobCard(props) {
   const image = `${baseURL}${props.img}`;
 
   // Log the posted date for debugging
-  console.log('Posted Date:', props.posted);
 
   // Validate and format the posted date
   const isValidDate = props.posted && !isNaN(new Date(props.posted).getTime());
   const postdate = isValidDate ? new Date(props.posted) : null;
-  console.log('Job ID:', props.id);
 
   return (
     <div className="job-card">

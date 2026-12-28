@@ -21,6 +21,7 @@ function JobCard({
   isApplied,
   emp_name,
   distance = null,
+  companyType = '',
 }) {
   const postDate = new Date(posted || posteDate || NaN);
   const postedText = Number.isNaN(postDate.getTime()) ? null : formatDistanceToNow(postDate, { addSuffix: true });
@@ -47,6 +48,7 @@ function JobCard({
       </p>
       <div className="job-card-footer">
         <span className="job-card-type">{jobtype || 'Full-time'}</span>
+        {companyType && <span className="job-card-type">{companyType}</span>}
         {isApplied && <span className="job-card-applied">Applied</span>}
         <Link to={link} className="job-card-view-details">View Details</Link>
       </div>
@@ -69,6 +71,7 @@ JobCard.propTypes = {
   isApplied: PropTypes.bool,
   emp_name: PropTypes.string,
   distance: PropTypes.number,
+  companyType: PropTypes.string,
 };
 
 export default JobCard;

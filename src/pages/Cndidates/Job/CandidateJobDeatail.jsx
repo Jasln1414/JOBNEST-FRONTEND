@@ -1,3 +1,4 @@
+import safeLink from '../../../utils/safeLink';
 import { API_URL } from '../../../Api/config';
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -232,7 +233,7 @@ const JobDetail = () => {
           <h3 className="job-detail__section-subtitle">
             Website: {!jobData.employer.website_link && 'Not specified'}
             <a 
-              href={jobData.employer.website_link} 
+              href={safeLink(jobData.employer.website_link)} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="job-detail__link"

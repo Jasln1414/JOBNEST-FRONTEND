@@ -30,6 +30,7 @@ function Skills({ title, items, missing }) {
 }
 
 function Result({ check }) {
+  const weak = check.weak_skills || []; // earlier checks do not have it
   return (
     <section className="wn-card pf-card rc-result" aria-live="polite">
       <div className="rc-result__top">
@@ -47,8 +48,12 @@ function Result({ check }) {
           </p>
         </div>
       </div>
-      <Skills title={check.job_title ? 'Skills that match' : 'Skills we found'} items={check.matched_skills} />
-      <Skills title="Skills to work on" items={check.missing_skills} missing />
+      <Skills
+        title={check.weak_skills ? 'Shown in a job, project or certificate' : 'Skills that match'}
+        items={check.matched_skills.filter((skill) => !weak.includes(skill))}
+      />
+      <Skills title="Only listed, with nothing to support it" items={weak} missing />
+      <Skills title="Not in your resume" items={check.missing_skills} missing />
       {check.strengths.length > 0 && (
         <div className="rc-block"><h3>Strengths</h3><ul className="rc-list">{check.strengths.map((text) => <li key={text}>{text}</li>)}</ul></div>
       )}

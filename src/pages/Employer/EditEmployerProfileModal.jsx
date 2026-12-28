@@ -1,3 +1,4 @@
+import { COMPANY_TYPES } from '../../utils/companyTypes';
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from 'react';
 import axios from '../../Api/apiClient';
@@ -92,6 +93,7 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
     website_link: Yup.string().url('Enter a valid URL').required('Website link is required'),
     headquarters: Yup.string().required('Headquarters location is required'),
     industry: Yup.string().required('Industry type is required'),
+    company_type: Yup.string().required('Choose the company type'),
     address: Yup.string().required('Address is required'),
     about: Yup.string()
       .required('Company description is required')
@@ -106,6 +108,7 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
   formData.append('website_link', values.website_link || '');
   formData.append('headquarters', values.headquarters || '');
   formData.append('industry', values.industry || '');
+  formData.append('company_type', values.company_type || '');
   formData.append('address', values.address || '');
   formData.append('about', values.about || '');
   formData.append('completed', 'true');
@@ -115,8 +118,6 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
   }
 
   try {
-    console.log('EditProfile - Token:', token ? 'Present' : 'Missing');
-    console.log('Sending Profile Update:', Object.fromEntries(formData));
 
     const response = await axios.put(
       `${baseURL}/api/account/employer/profile/update/`,
@@ -132,7 +133,6 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
       }
     );
 
-    console.log('Profile Update Response:', JSON.stringify(response.data, null, 2));
 
     if (response.status === 200) {
       Swal.fire({
@@ -207,6 +207,7 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
               website_link: profileData.website_link || '',
               headquarters: profileData.headquarters || '',
               industry: profileData.industry || '',
+              company_type: profileData.company_type || '',
               address: profileData.address || '',
               about: profileData.about || '',
             }}
@@ -296,6 +297,18 @@ function EditEmployerProfileModal({ profileData, onClose, onSave }) {
                         />
                       </label>
                       <ErrorMessage name="industry" component="div" className="error-message" />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group full-width">
+                      <label className="wn-label">
+                        Company Type
+                        <Field as="select" name="company_type" className={`form-input ${errors.company_type && touched.company_type ? 'input-error' : ''}`}>
+                          <option value="">Choose one</option>
+                          {COMPANY_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                        </Field>
+                      </label>
+                      <ErrorMessage name="company_type" component="div" className="error-message" />
                     </div>
                   </div>
                   <div className="form-row">

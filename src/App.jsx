@@ -112,7 +112,6 @@ const AppLayout = () => {
       .then(response => {
         axios.defaults.headers.common['X-CSRFToken'] = response.data.csrfToken;
         document.cookie = `csrftoken=${response.data.csrfToken}; path=/`;
-        console.log('CSRF token set successfully');
       })
       .catch(error => {
         console.error('Error fetching CSRF token:', error);
@@ -140,7 +139,6 @@ const AppLayout = () => {
   };
 
   const handleOtpSuccess = () => {
-    console.log("OTP verification successful in AppLayout");
     setShowResetPasswordModal(true);
     setShowForgotPasswordModal(false);
   };

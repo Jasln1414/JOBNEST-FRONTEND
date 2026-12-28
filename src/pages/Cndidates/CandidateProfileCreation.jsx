@@ -124,11 +124,9 @@ function CandidateProfileCreation() {
           ...authentication_user,
           profile_completed: true,
         }));
-        console.log("Profile creation success, dispatched profile_completed: true");
 
         setIsSpinner(false);
         toast.success("Profile created successfully!", { position: "top-center" });
-        console.log("Navigating to /candidate/profile");
         navigate("/candidate/profile", { replace: true });
       }
     } catch (error) {

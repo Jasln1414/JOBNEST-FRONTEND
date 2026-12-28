@@ -20,6 +20,9 @@ export const yearlySalary = (salary) => {
   return inRupees ? yearly / RUPEES_PER_DOLLAR : yearly;
 };
 
+// The same amount in lakhs of rupees, which the job filter uses.
+export const yearlyLakhs = (salary) => Math.round((yearlySalary(salary) * RUPEES_PER_DOLLAR) / 1000) / 100;
+
 // "₹20000-₹30000/month" is ["₹20000/month", "₹30000/month"]
 export const splitSalary = (range) => {
   const [from = '', to = ''] = (range || '').split('-').map((part) => part.trim());

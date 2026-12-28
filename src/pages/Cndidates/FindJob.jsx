@@ -16,12 +16,12 @@ import QuickFilterDropdowns, { applyAdvancedFilters } from './utilities/Filter';
 const EMPTY_SEARCH = { keyword: '', location: '', suggestionType: '', near: null };
 const EMPTY_FILTERS = {
   jobtype: '',
+  companyType: '',
   jobmode: '',
   experience: '',
   location: '',
   datePosted: '',
   salary: 0,
-  salaryType: 'annual',
 };
 const JOBS_PER_PAGE = 6;
 
@@ -194,6 +194,7 @@ function CandidateHome() {
                   jobtype={job.jobtype}
                   location={job.location}
                   distance={searchParams.near ? job.distance_km : null}
+                  companyType={job.company_type}
                   salary={job.lpa}
                 />
               ))
