@@ -1,12 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { CalendarX2, Check, Crown, FileSearch, ShieldCheck, Sprout } from 'lucide-react';
 import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../../Components/Common/Loading';
+import { PlanHero, PlanPromises } from '../../Components/Common/PlanExtras';
 
 const URL = `${API_URL}/api/careers/plan/`;
+const PROMISES = [
+  [ShieldCheck, 'Secure payment', 'You pay on Stripe. We never see your card number.'],
+  [CalendarX2, 'Cancel at any time', 'Pro stays active until the end of the time you paid for.'],
+  [FileSearch, 'Applying stays free', 'You only pay for more resume checks.'],
+];
 const dateText = (value) => new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
 const money = ({ amount, currency }) => new Intl.NumberFormat(undefined, {
   style: 'currency', currency, minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
@@ -63,7 +69,9 @@ function CandidatePlans() {
 
   return (
     <>
-      <h1 className="wn-page-title">My Plan</h1>
+      <PlanHero label="My Plan" title="Get your resume ready for the job you want">
+        {plan.left} of {plan.limit} resume checks left this month.
+      </PlanHero>
       {payment === 'done' && (
         <p className="status-message" role="status">{isPro ? 'Payment received. Pro is active.' : 'Waiting for Stripe to confirm your payment...'}</p>
       )}
@@ -76,6 +84,7 @@ function CandidatePlans() {
       <div className="plans-grid rc-plans">
         <div className={`plan-card ${isPro ? '' : 'plan-active'}`}>
           {!isPro && <div className="current-plan-badge">CURRENT PLAN</div>}
+          <span className="stat-icon plan-icon"><Sprout aria-hidden="true" /></span>
           <h3>Free</h3>
           <p className="plan-description">Everything you need to find a job</p>
           <p className="plan-price">Free</p>
@@ -85,8 +94,9 @@ function CandidatePlans() {
             <Feature>{plan.free_checks} resume checks a month</Feature>
           </div>
         </div>
-        <div className={`plan-card ${isPro ? 'plan-active' : ''}`}>
+        <div className={`plan-card plan-featured ${isPro ? 'plan-active' : ''}`}>
           <div className={isPro ? 'current-plan-badge' : 'popular-badge'}>{isPro ? 'CURRENT PLAN' : 'MORE CHECKS'}</div>
+          <span className="stat-icon plan-icon"><Crown aria-hidden="true" /></span>
           <h3>Pro</h3>
           <p className="plan-description">For an active job search</p>
           {price && <p className="plan-price">{money(price)}<span> / {price.interval}</span></p>}
@@ -106,7 +116,7 @@ function CandidatePlans() {
           <p className="wn-muted rc-left">{price ? 'You pay on a secure Stripe page.' : 'Card payments are not set up on this site yet.'}</p>
         </div>
       </div>
-      <p className="wn-muted">{plan.left} of {plan.limit} resume checks left this month.</p>
+      <PlanPromises items={PROMISES} />
     </>
   );
 }

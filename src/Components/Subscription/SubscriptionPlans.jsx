@@ -1,15 +1,22 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import { BriefcaseBusiness, CalendarDays, Check, Layers } from 'lucide-react';
+import { BriefcaseBusiness, CalendarDays, CalendarPlus, Check, Crown, Layers, RefreshCwOff, Rocket, ShieldCheck, Sprout } from 'lucide-react';
 import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
 import { jobsText, rupees, UNLIMITED_JOBS } from '../../utils/planText';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../Common/Loading';
+import { PlanHero, PlanPromises } from '../Common/PlanExtras';
 
 const PAYMENT_URL = `${API_URL}/api/payment/subscription`;
 const DAY = 24 * 60 * 60 * 1000;
+const ICONS = { basic: Sprout, standard: Rocket, premium: Crown };
+const PROMISES = [
+  [ShieldCheck, 'Secure payment', 'You pay on Stripe. We never see your card number.'],
+  [RefreshCwOff, 'No automatic renewal', 'You pay once and renew only when you want to.'],
+  [CalendarPlus, 'Keep what is left', 'Days and jobs you have left are added to your next plan.'],
+];
 
 const dateText = (value) =>
   value ? new Date(value).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) : 'N/A';
@@ -77,6 +84,7 @@ const SubscriptionPlans = () => {
   const planName = active ? usage.subscription_plan : usage?.renewal_subscription_plan;
   const daysLeft = active ? (new Date(usage.subscription_end_date) - Date.now()) / DAY : 0;
   const planToRenew = plans?.find((plan) => plan.name.toLowerCase() === planName);
+  const mostJobs = plans?.length > 1 ? Math.max(...plans.map((plan) => plan.job_limit)) : null;
   const noJobsLeft = active && usage.remaining_jobs === 0;
 
   const confirmed = async (plan) => {
@@ -116,7 +124,9 @@ const SubscriptionPlans = () => {
   return (
     <div className="subscription-wrapper">
       <div className="subscription-container">
-        <h1 className="wn-page-title">Subscription Plans</h1>
+        <PlanHero label="Plans for employers" title="Find the right people sooner">
+          Choose how many jobs you want to post. Your plan starts as soon as the payment is confirmed.
+        </PlanHero>
 
         {usage && (
           <div className="job-usage-dashboard">
@@ -168,15 +178,20 @@ const SubscriptionPlans = () => {
         {plans?.length === 0 && !error && <div className="no-plans-message"><p>No subscription plans available.</p></div>}
 
         <div className="plans-grid">
-          {plans?.map((plan) => (
-            <div key={plan.id} className={`plan-card ${isCurrent(plan) ? 'plan-active' : ''}`}>
+          {plans?.map((plan) => {
+            const Icon = ICONS[plan.name.toLowerCase()] || Layers;
+            const featured = plan.job_limit === mostJobs;
+            return (
+            <div key={plan.id} className={`plan-card ${isCurrent(plan) ? 'plan-active' : ''} ${featured ? 'plan-featured' : ''}`}>
               {isCurrent(plan) && <div className="current-plan-badge">CURRENT PLAN</div>}
-              {!isCurrent(plan) && plan.name === 'Premium' && <div className="popular-badge">POPULAR</div>}
+              {!isCurrent(plan) && featured && <div className="popular-badge">MOST JOBS</div>}
+              <span className="stat-icon plan-icon"><Icon aria-hidden="true" /></span>
               <h3>{plan.name}</h3>
               <p className="plan-description">{plan.description}</p>
               <div className="plan-pricing">
                 <p className="plan-price">{rupees(plan.price)}<span> / {plan.duration} days</span></p>
-                <p className="plan-feature"><Check size={17} className="feature-check" /> {jobsText(plan.job_limit)}</p>
+                <p className="plan-feature"><Check size={17} className="feature-check" /> {jobsText(plan.job_limit)} to post</p>
+                <p className="plan-feature"><Check size={17} className="feature-check" /> Active for {plan.duration} days</p>
                 <p className="plan-feature"><Check size={17} className="feature-check" /> Premium Support</p>
               </div>
               <button
@@ -188,9 +203,10 @@ const SubscriptionPlans = () => {
                 {buttonText(plan)}
               </button>
             </div>
-          ))}
+            );
+          })}
         </div>
-        {plans?.length > 0 && <p className="wn-muted">You pay on a secure Stripe page.</p>}
+        {plans?.length > 0 && <PlanPromises items={PROMISES} />}
       </div>
     </div>
   );
