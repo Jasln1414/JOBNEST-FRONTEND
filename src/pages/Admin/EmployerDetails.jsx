@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from '../../Api/apiClient';
 import Avatar from '../../Components/Common/Avatar';
+import UserPlan from '../../Components/admin/UserPlan';
 import { CircularProgress } from '@mui/material';
 
 function Edetails() {
@@ -162,6 +163,8 @@ function Edetails() {
                         </div>
                     </div>
                 </div>
+
+                <UserPlan type="employer" id={employer.id} />
 
                 <div className="card">
                     <h3 className="section-title">Address</h3>

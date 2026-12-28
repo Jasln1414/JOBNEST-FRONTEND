@@ -154,9 +154,9 @@ function EmpHome() {
       Swal.fire({
         icon: 'warning',
         title: 'Job Limit Reached',
-        text: 'You have reached your job posting limit. Upgrade your plan to post more jobs.',
+        text: `You have used all the jobs in your plan. You can choose the next plan after ${formatDate(usageData.subscription_end_date)}.`,
         showCancelButton: true,
-        confirmButtonText: 'Upgrade Plan',
+        confirmButtonText: 'View Plans',
       }).then((result) => {
         if (result.isConfirmed) {
           navigate('/employer/subscriptions');
@@ -278,10 +278,10 @@ function EmpHome() {
                 <div className="subscription-cta warning-cta">
                   <div className="cta-message">
                     <h3>Job Limit Reached!</h3>
-                    <p>You've used all your job postings. Upgrade your plan </p>
+                    <p>You can choose the next plan after {formatDate(usageData.subscription_end_date)}.</p>
                   </div>
                   <Link to="/employer/subscriptions" className="cta-button">
-                    Upgrade Plan
+                    View Plans
                   </Link>
                 </div>
               )}

@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Swal from 'sweetalert2';
-import { BriefcaseBusiness, CalendarDays, CalendarPlus, Check, Crown, Layers, RefreshCwOff, Rocket, ShieldCheck, Sprout } from 'lucide-react';
+import { BriefcaseBusiness, CalendarDays, CalendarClock, Check, Crown, Layers, RefreshCwOff, Rocket, ShieldCheck, Sprout } from 'lucide-react';
 import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
-import { jobsText, rupees, UNLIMITED_JOBS } from '../../utils/planText';
+import { jobsText, rupees } from '../../utils/planText';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../Common/Loading';
 import PaymentBox from '../Common/PaymentBox';
@@ -16,7 +16,7 @@ const ICONS = { basic: Sprout, standard: Rocket, premium: Crown };
 const PROMISES = [
   [ShieldCheck, 'Secure payment', 'You pay on Stripe. We never see your card number.'],
   [RefreshCwOff, 'No automatic renewal', 'You pay once and renew only when you want to.'],
-  [CalendarPlus, 'Keep what is left', 'Days and jobs you have left are added to your next plan.'],
+  [CalendarClock, 'One plan at a time', 'You can choose the next plan when this one has ended.'],
 ];
 
 const dateText = (value) =>
@@ -89,23 +89,8 @@ const SubscriptionPlans = () => {
   const mostJobs = plans?.length > 1 ? Math.max(...plans.map((plan) => plan.job_limit)) : null;
   const noJobsLeft = active && usage.remaining_jobs === 0;
 
-  const confirmed = async (plan) => {
-    if (!active) return true;
-    const losesUnlimited = usage.job_limit === UNLIMITED_JOBS && plan.job_limit !== UNLIMITED_JOBS;
-    const { isConfirmed } = await Swal.fire({
-      icon: 'question',
-      title: isCurrent(plan) ? `Renew ${plan.name}?` : `Change to ${plan.name}?`,
-      text: losesUnlimited
-        ? `The new plan starts today. Your remaining days are added to it, but it only includes ${jobsText(plan.job_limit)}.`
-        : 'The new period starts today. The days and jobs you have left are added to it.',
-      showCancelButton: true,
-      confirmButtonText: `Continue, ${rupees(plan.price)}`,
-    });
-    return isConfirmed;
-  };
-
   const buy = async (plan) => {
-    if (payingPlan || !(await confirmed(plan))) return;
+    if (payingPlan || active) return;
     setPayingPlan(plan.id);
     setError('');
     try {
@@ -120,8 +105,8 @@ const SubscriptionPlans = () => {
 
   const buttonText = (plan) => {
     if (payingPlan === plan.id) return 'Opening payment...';
-    if (isCurrent(plan)) return 'Renew Plan';
-    return active ? 'Change to this plan' : 'Subscribe Now';
+    if (isCurrent(plan)) return `Active until ${dateText(usage.subscription_end_date)}`;
+    return active ? `Available after ${dateText(usage.subscription_end_date)}` : 'Subscribe Now';
   };
 
   return (
@@ -165,12 +150,14 @@ const SubscriptionPlans = () => {
               <div className="renewal-notice">
                 <p>
                   {!active && `Your ${planToRenew.name} plan ended on ${dateText(usage.renewal_subscription_end_date)}.`}
-                  {active && noJobsLeft && 'You have used all the jobs in your plan. Renew it or choose a bigger one.'}
-                  {active && !noJobsLeft && `Your ${planToRenew.name} plan ends on ${dateText(usage.subscription_end_date)}.`}
+                  {active && noJobsLeft && `You have used all the jobs in your plan. You can choose the next one after ${dateText(usage.subscription_end_date)}.`}
+                  {active && !noJobsLeft && `Your ${planToRenew.name} plan ends on ${dateText(usage.subscription_end_date)}. You can choose the next one after that.`}
                 </p>
-                <button type="button" className="renew-button" onClick={() => buy(planToRenew)} disabled={Boolean(payingPlan)}>
-                  {`Renew ${planToRenew.name}`}
-                </button>
+                {!active && (
+                  <button type="button" className="renew-button" onClick={() => buy(planToRenew)} disabled={Boolean(payingPlan)}>
+                    {`Renew ${planToRenew.name}`}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -202,7 +189,7 @@ const SubscriptionPlans = () => {
                 type="button"
                 className="subscribe-button"
                 onClick={() => buy(plan)}
-                disabled={Boolean(payingPlan) || !usage}
+                disabled={Boolean(payingPlan) || !usage || active}
               >
                 {buttonText(plan)}
               </button>

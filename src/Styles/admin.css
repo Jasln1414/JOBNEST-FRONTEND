@@ -66,3 +66,10 @@
 .actions-cell { white-space: nowrap; }
 .form-note { margin-bottom: 14px; padding: 11px 14px; border-radius: 10px; background: var(--primary-soft); font-size: 14px; }
 @media (max-width: 640px) { .wn-main .content > .card { padding: 18px; } }
+
+.user-plan__give { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.user-plan__give select { min-height: 42px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface, transparent); color: var(--ink); }
+.user-plan__give option { color: #111; }
+.user-plan .btn-danger { margin-top: 12px; }
+.running-plans { margin-top: 36px; }
+.running-plans h2 { font-size: 20px; }

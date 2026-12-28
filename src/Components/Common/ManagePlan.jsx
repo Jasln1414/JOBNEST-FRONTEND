@@ -8,6 +8,7 @@ import SmallWindow from './SmallWindow';
 
 const URL = `${API_URL}/api/careers/plan/manage/`;
 const BILL = { paid: 'Paid', open: 'Not paid', void: 'Cancelled', uncollectible: 'Not paid' };
+const METHOD = { link: 'Your card saved with Link, by Stripe' };
 const problem = (error) => error.response?.data?.message || 'This did not work. Please try again.';
 
 // The candidate's plan: when it renews, the card, stopping it and the earlier payments
@@ -54,7 +55,7 @@ function ManagePlan({ plan, onClose, onChange, onChangeCard }) {
           <div>
             <h3>Card</h3>
             {!found && !error && <p>Loading...</p>}
-            {found && !card && <p>No card saved</p>}
+            {found && !card && <p>{found.method ? METHOD[found.method] || 'Saved at Stripe' : 'No card saved'}</p>}
             {card && <p><span className="manage-plan__brand">{card.brand}</span> ending in {card.last4}, valid until {card.exp_month}/{card.exp_year}</p>}
           </div>
           <button type="button" onClick={onChangeCard} disabled={busy}>Change</button>

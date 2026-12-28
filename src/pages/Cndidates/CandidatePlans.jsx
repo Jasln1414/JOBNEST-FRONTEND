@@ -127,8 +127,9 @@ function CandidatePlans() {
             <Feature>{plan.pro_checks} resume checks a month</Feature>
             <Feature>Cancel at any time</Feature>
           </div>
-          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.cancelled ? 'Ends' : 'Renews'} on {longDate(plan.ends)}</p>}
-          {plan.can_manage && plan.status !== 'canceled' ? (
+          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.cancelled || plan.given ? 'Ends' : 'Renews'} on {longDate(plan.ends)}</p>}
+          {plan.given && isPro && <p className="rc-note">WorkNest gave you this plan. You can buy the next one when it has ended.</p>}
+          {plan.given && isPro ? null : plan.can_manage && plan.status !== 'canceled' ? (
             <button type="button" className="subscribe-button" onClick={() => setManaging(true)} disabled={busy}>Manage plan</button>
           ) : (
             <button type="button" className="subscribe-button" onClick={() => goTo('checkout')} disabled={busy || !price}>

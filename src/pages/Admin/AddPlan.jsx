@@ -4,6 +4,7 @@ import axios from '../../Api/apiClient';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import RunningPlans from '../../Components/admin/RunningPlans';
 import { rupees, UNLIMITED_JOBS } from '../../utils/planText';
 
 const SubscriptionPlanManager = () => {
@@ -330,6 +331,8 @@ const SubscriptionPlanManager = () => {
           </tbody>
         </table>
       </div>
+
+      <RunningPlans />
 
       {isModalOpen && (
         <div className="modal-overlay" onClick={closeModal} role="dialog" aria-modal="true">

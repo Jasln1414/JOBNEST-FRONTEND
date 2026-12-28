@@ -6,6 +6,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import axios from '../../Api/apiClient';
 import Avatar from '../../Components/Common/Avatar';
+import UserPlan from '../../Components/admin/UserPlan';
 import { CircularProgress } from '@mui/material';
 
 function Cdetails() {
@@ -187,6 +188,7 @@ function Cdetails() {
                        
                     </div>
                 </div>
+                <UserPlan type="candidate" id={candidate.id} />
                 <div className="card">
                     <h3 className="section-title">Skills</h3>
                     <p className="section-content">{candidate.skills || 'No skills listed'}</p>
