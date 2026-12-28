@@ -1,5 +1,5 @@
 import { API_URL } from '../../Api/config';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import axios from '../../Api/apiClient';
 import { useDispatch } from 'react-redux';
 import { set_Authentication } from '../../Redux/Authentication/authenticationSlice';
@@ -7,12 +7,14 @@ import { useNavigate } from 'react-router-dom';
 import { jwtDecode } from 'jwt-decode';
 import { toast } from 'react-toastify';
 import useHasRole from '../../utils/useHasRole';
+import ForgotPasswordModal from '../comon/ForgotPassword';
 
 function AdminLogin() {
   const isAdmin = useHasRole('admin');
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const baseURL = API_URL;
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
   
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
@@ -54,6 +56,14 @@ function AdminLogin() {
     }
   }, [isAdmin, navigate]);
   
+  if (showForgotPassword) {
+    return (
+      <div className="main-container">
+        <ForgotPasswordModal isOpen onClose={() => setShowForgotPassword(false)} />
+      </div>
+    );
+  }
+
   return (
     <div className="main-container">
       {/* Header */}
@@ -71,6 +81,14 @@ function AdminLogin() {
             <input id="password" type="password" placeholder="Enter a password" required />
             
             <button className="adminhome" type="submit">Sign In</button>
+            <button
+              type="button"
+              onClick={() => setShowForgotPassword(true)}
+              className="text-sm hover:underline"
+              style={{ background: 'none', border: 'none', boxShadow: 'none', color: 'inherit', cursor: 'pointer', marginTop: '12px' }}
+            >
+              Forgot Password?
+            </button>
           </form>
         </div>
       </div>

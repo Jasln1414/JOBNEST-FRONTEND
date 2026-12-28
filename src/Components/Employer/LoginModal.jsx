@@ -127,7 +127,7 @@ const LoginModal = ({ isOpen, onClose, switchToSignup }) => {
           profilePic: profilePic,
           userid: user_id,
           user_type_id: user_data?.id,
-          profileCompleted: user_data?.completed ?? false,
+          profile_completed: user_data?.completed === true,
         };
 
         // Prepare user details payload

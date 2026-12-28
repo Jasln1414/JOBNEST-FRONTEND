@@ -219,9 +219,13 @@
 
 
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { API_URL } from '../../Api/config';
+import axios from '../../Api/apiClient';
+import { set_profile_completed } from '../../Redux/Authentication/authenticationSlice';
+import Loading from '../../Components/Common/Loading';
 import useHasRole from '../../utils/useHasRole';
 import NotFound from '../../Components/Common/NotFound';
 import CandidateHeader from './CandidateHeader';
@@ -241,6 +245,18 @@ function CandidateWrapper() {
   const dispatch = useDispatch();
   const authentication_user = useSelector((state) => state.authentication_user);
   const isCandidate = useHasRole('candidate');
+  const [isChecked, setIsChecked] = useState(false);
+
+  // The backend knows whether the profile is complete; the browser may remember an old answer.
+  useEffect(() => {
+    if (!isCandidate) return undefined;
+    let current = true;
+    axios.get(`${API_URL}/api/account/user/details`)
+      .then(({ data }) => { if (current) dispatch(set_profile_completed(data.user_data.completed)); })
+      .catch((error) => console.error('Error checking the profile:', error.message))
+      .finally(() => { if (current) setIsChecked(true); });
+    return () => { current = false; };
+  }, [isCandidate, dispatch]);
 
   useEffect(() => {
 
@@ -251,19 +267,21 @@ function CandidateWrapper() {
     }
 
     // Redirect to profile creation if profile is incomplete and not on profile-creation route
-    if (!authentication_user.profile_completed && location.pathname !== '/candidate/profile-creation') {
-      navigate('/candidate/profile-creation');
+    if (isChecked && !authentication_user.profile_completed
+        && location.pathname.replace(/\/+$/, '') !== '/candidate/profile-creation') {
+      navigate('/candidate/profile-creation', { replace: true });
     }
-  }, [isCandidate, authentication_user.profile_completed, location.pathname, navigate]);
+  }, [isCandidate, isChecked, authentication_user.profile_completed, location.pathname, navigate]);
 
   // If not authenticated, render nothing
   if (!isCandidate) {
     return null;
   }
+  if (!isChecked) return <Loading />;
 
   return (
     <div>
-      <CandidateHeader />
+      <CandidateHeader locked={!authentication_user.profile_completed} />
       <main className="wn-page">
       <Routes>
         <Route path="profile-creation" element={<ProfileCreation />} />

@@ -177,7 +177,7 @@ function CandidateProfileCreation() {
           <div className="profile-creation-wrapper">
             <div className="left-panel">
               <h3>Complete Your Profile</h3>
-              <p>Employers see this profile with every application you send.</p>
+              <p>Employers see this profile with every application you send. The other pages open when your profile is complete.</p>
               <p>{authentication_user.name || "User"}</p>
               <ul>
                 <li><IoMdCheckmarkCircle /> About you</li>

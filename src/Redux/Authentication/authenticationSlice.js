@@ -65,6 +65,9 @@ const authenticationSlice = createSlice({
       state.usertype = action.payload.usertype;
       state.profile_completed = action.payload.profile_completed; 
     },
+    set_profile_completed: (state, action) => {
+      state.profile_completed = action.payload === true;
+    },
     clear_Authentication: (state) => {
       state.name = null;
       state.email = null;
@@ -78,5 +81,5 @@ const authenticationSlice = createSlice({
   },
 });
 
-export const { set_Authentication, clear_Authentication } = authenticationSlice.actions;
+export const { set_Authentication, set_profile_completed, clear_Authentication } = authenticationSlice.actions;
 export default authenticationSlice.reducer;

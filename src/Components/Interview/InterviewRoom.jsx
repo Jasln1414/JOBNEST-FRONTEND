@@ -29,7 +29,7 @@ const InterviewRoom = () => {
         if (response?.status === 401) setError('Please log in to join this interview.');
         else {
           const date = response?.data?.date;
-          setError(`${response?.data?.message || 'The interview room could not be opened. Please try again.'}${
+          setError(`${response?.data?.message || response?.data?.detail || 'The interview room could not be opened. Please try again.'}${
             date ? ` (${extractDate(date)}, ${extractTime(date)}).` : ''}`);
         }
       });

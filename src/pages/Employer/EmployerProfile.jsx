@@ -89,13 +89,13 @@ function EmpProfileCreation() {
         dispatch(
           set_Authentication({
             ...authentication_user,
-            name: response.data.data.name,
+            name: response.data.data.full_name || authentication_user.name,
             email: response.data.data.email,
             isAuthenticated: true,
             isAdmin: response.data.data.isAdmin || false,
             usertype: 'employer',
             id: response.data.data.user_id,
-            profileCompleted: response.data.user_data.completed
+            profile_completed: response.data.user_data.completed === true
           })
         );
         dispatch(
@@ -148,7 +148,7 @@ function EmpProfileCreation() {
         dispatch(
           set_Authentication({
             ...authentication_user,
-            profileCompleted: true,
+            profile_completed: true,
           })
         );
         dispatch(
@@ -207,7 +207,7 @@ function EmpProfileCreation() {
         <div className="sidebar">
           <div className="sidebar-header">
             <h3 className="sidebar-title">Complete Company Profile</h3>
-            <p className="sidebar-text">Candidates see these details on every job you post.</p>
+            <p className="sidebar-text">Candidates see these details on every job you post. The other pages open when your profile is complete.</p>
           </div>
         </div>
         <div className="main-content">

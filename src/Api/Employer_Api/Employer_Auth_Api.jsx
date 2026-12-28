@@ -120,7 +120,7 @@ export const EmployerLoginApi = async (formData, dispatch, set_Authentication, n
         id: decodedToken.user_id,
         profile_pic: profilePic,
         user_type_id: user_data.id,
-        profileCompleted: user_data.completed,
+        profile_completed: user_data.completed === true,
       };
 
       const userDetailsPayload = {

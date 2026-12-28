@@ -104,7 +104,7 @@
 
 import { API_URL } from '../../Api/config';
 import React, { useEffect, useState } from 'react';
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import EmpHome from './EmployerHome';
 import EmployerHeader from './EmployerHeader';
 import SideBar from './SideBar';
@@ -124,6 +124,9 @@ import Applications from './job/AppliedJobs';
 import SubscriptionPlans from '../../Components/Subscription/SubscriptionPlans';
 import Schedules from '../../Components/Interview/EmployerInterviewSchedule';
 import NotFound from '../../Components/Common/NotFound';
+import Loading from '../../Components/Common/Loading';
+
+const PROFILE_FORM = '/employer/profile_creation';
 
 function EmployerWrapper() {
   const navigate = useNavigate();
@@ -133,7 +136,9 @@ function EmployerWrapper() {
   const isEmployer = useHasRole('employer');
   const dispatch = useDispatch();
   const logout = useLogout();
+  const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
   const authentication_user = useSelector(state => state.authentication_user);
 
   const checkAuth = async () => {
@@ -155,6 +160,7 @@ function EmployerWrapper() {
               email: responce.data.data.email,
               isAuthenticated: true,
               usertype: responce.data.data.user_type,
+              profile_completed: responce.data.user_data.completed === true,
             })
           );
           dispatch(
@@ -175,10 +181,22 @@ function EmployerWrapper() {
   };
 
   useEffect(() => {
-    if (isEmployer) checkAuth();
+    if (isEmployer) checkAuth().finally(() => setIsChecked(true));
   }, [isEmployer]);
 
   if (!isEmployer) return <Navigate to="/" replace />;
+  if (!isChecked) return <Loading />;
+
+  // Until the company profile is complete, only its form can be opened.
+  if (!authentication_user.profile_completed) {
+    if (pathname.replace(/\/+$/, '') !== PROFILE_FORM) return <Navigate to={PROFILE_FORM} replace />;
+    return (
+      <div>
+        <EmployerHeader onMenu={() => {}} onLogout={logout} locked />
+        <main className="wn-page"><EmpProfileCreation /></main>
+      </div>
+    );
+  }
 
   return (
     <div>
