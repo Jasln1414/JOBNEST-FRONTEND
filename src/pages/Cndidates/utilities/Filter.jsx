@@ -557,6 +557,9 @@ const SALARY_UNITS = {
   year: { name: '₹ per year', max: MAX_LAKHS, amount: yearlyLakhs, text: (value) => `₹${value} LPA` },
   hour: { name: '$ per hour', max: 100, amount: hourlyDollars, text: (value) => `$${value}/hour` },
 };
+// "TAMPA" and "Tampa, FL" are both "Tampa, Florida". A place that is not on the map stays as it was typed.
+const placeName = (job) => (job.city && job.state ? `${job.city}, ${job.state}` : job.location?.trim());
+
 const salaryUnit = (filters) => SALARY_UNITS[filters.salaryUnit] || SALARY_UNITS.year;
 
 const parseDate = (dateStr) => {
@@ -642,9 +645,7 @@ export const applyAdvancedFilters = (currentFilters = {}, jobData = []) => {
 
   // Location filtering
   if (currentFilters.location) {
-    filteredResults = filteredResults.filter((job) =>
-      job.location?.toLowerCase().includes(currentFilters.location.toLowerCase())
-    );
+    filteredResults = filteredResults.filter((job) => placeName(job) === currentFilters.location);
   }
 
   // Salary filtering
@@ -677,7 +678,7 @@ function QuickFilterDropdowns({
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
 
   // Places that really occur in the loaded jobs
-  const locations = [...new Set(jobData.map((job) => job.location?.trim()).filter(Boolean))]
+  const locations = [...new Set(jobData.map(placeName).filter(Boolean))]
     .sort()
     .slice(0, 30);
 

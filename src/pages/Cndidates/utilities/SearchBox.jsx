@@ -24,7 +24,8 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
       }
 
       const cacheKey = `autocomplete_${field || 'keyword'}_${query}`;
-      const cachedSuggestions = CacheService.getItem(cacheKey);
+      // Places are always asked fresh, so the city of a new job is there at once
+      const cachedSuggestions = field === 'location' ? null : CacheService.getItem(cacheKey);
       if (cachedSuggestions) {
         setSuggestions(cachedSuggestions);
         return;
@@ -34,7 +35,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
         const response = await axios.get(
           `${API_CONFIG.baseURL}${API_CONFIG.endpoints.autocomplete}`,
           {
-            params: { q: query, ...(field === 'location' && { cities: 1 }) },
+            params: { q: query },
             headers: AuthService.getAuthHeaders(),
           }
         );
@@ -45,7 +46,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
         );
 
         setSuggestions(filteredSuggestions);
-        if (filteredSuggestions.length) CacheService.setItem(cacheKey, filteredSuggestions);
+        if (filteredSuggestions.length && field !== 'location') CacheService.setItem(cacheKey, filteredSuggestions);
       } catch (error) {
         console.error('Error fetching suggestions:', error.response?.status, error.response?.data);
         if (request === latest.current) setSuggestions([]);
