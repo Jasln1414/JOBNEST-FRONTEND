@@ -47,7 +47,8 @@ function AdminWrapper() {
           isAuthenticated: isAuthenticated.isAuthenticated,
         })
       );
-    } catch (error) {
+    } catch {
+      // not signed in: the sign-in page is shown
     }
   };
 

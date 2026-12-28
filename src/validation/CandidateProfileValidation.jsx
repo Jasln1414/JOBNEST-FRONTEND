@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import emailRule from './emailRule';
 
 export const initialValues = {
     username:"",
@@ -51,11 +52,9 @@ export const ProfileDataSchema = Yup.object().shape({
 export const ProfileEditSchema = Yup.object().shape({
     username: Yup.string()
         .min(3,'Too Short!')
-        .matches(/^[A-Z][a-zA-Z]/,'First lettershould be capital')
+        .matches(/^[A-Z][a-zA-Z]/,'First letter should be a capital')
         .max(30,'Too Long!'),
-    email: Yup.string()
-        .email('Invalid email')
-        .matches(/^[\w-\.]+@([\w-]+\.)+com$/, 'Invalid email'),
+    email: emailRule(),
     place: Yup.string()
         .matches(/^[^\d]+$/, 'Place should not contain numbers'),
     phone: Yup.string()

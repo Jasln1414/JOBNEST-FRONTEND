@@ -1,4 +1,5 @@
 import * as Yup from 'yup';
+import emailRule from './emailRule';
 
 export const initialValues = {
     phone:"",
@@ -36,11 +37,9 @@ export const ProfileValidationSchema = Yup.object().shape({
 export const EmpProfileEditSchema = Yup.object().shape({
     full_name: Yup.string()
             .min(3,'Too Short!')
-            .matches(/^[A-Z][a-zA-Z]/,'First lettershould be capital')
+            .matches(/^[A-Z][a-zA-Z]/,'First letter should be a capital')
             .max(30,'Too Long!'),
-    email:Yup.string()
-            .email('Invalid email')
-            .matches(/^[\w-\.]+@([\w-]+\.)+com$/, 'Invalid email'),
+    email:emailRule(),
     phone:Yup.string()
             .matches(/^[1-9]\d{9}$/, 'Phone number must be exactly 10 digits and should not start with 0'),
     headquarters:Yup.string()
@@ -56,11 +55,9 @@ export const EmpProfileEditSchema = Yup.object().shape({
             .url('Website link must be a valid URL format'),
     hr_name:Yup.string()
             .min(3,'Too Short!')
-            .matches(/^[A-Z][a-zA-Z]/,'First lettershould be capital')
+            .matches(/^[A-Z][a-zA-Z]/,'First letter should be a capital')
             .max(30,'Too Long!'),
-    hr_email:Yup.string()
-            .email('Invalid email')
-            .matches(/^[\w-\.]+@([\w-]+\.)+com$/, 'Invalid email'),
+    hr_email:emailRule(),
     hr_phone:Yup.string()
             .matches(/^[1-9]\d{9}$/, 'Phone number must be exactly 10 digits and should not start with 0'),
     })

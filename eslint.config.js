@@ -29,6 +29,11 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // Tidiness only: shown as a warning, or left out
+      'react/prop-types': 'off',
+      'react/no-unescaped-entities': 'off',
+      'no-unused-vars': ['warn', { varsIgnorePattern: '^React$', caughtErrors: 'none' }],
+      'no-useless-escape': 'warn',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

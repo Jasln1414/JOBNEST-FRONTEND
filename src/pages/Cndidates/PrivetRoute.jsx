@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom';
 import isAuthUser from '../utils/isAuthUser';
 
 
-function privateRout({children}) {
+function PrivateRoute({children}) {
 
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setLoading] = useState(true);
@@ -31,4 +31,4 @@ function privateRout({children}) {
       return children;
 }
 
-export default privateRout
+export default PrivateRoute
