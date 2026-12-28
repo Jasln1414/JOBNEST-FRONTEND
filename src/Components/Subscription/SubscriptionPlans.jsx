@@ -7,6 +7,7 @@ import axios from '../../Api/apiClient';
 import { jobsText, rupees, UNLIMITED_JOBS } from '../../utils/planText';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../Common/Loading';
+import PaymentBox from '../Common/PaymentBox';
 import { PlanHero, PlanPromises } from '../Common/PlanExtras';
 
 const PAYMENT_URL = `${API_URL}/api/payment/subscription`;
@@ -38,6 +39,7 @@ const SubscriptionPlans = () => {
   const [usage, setUsage] = useState(null);
   const [error, setError] = useState('');
   const [payingPlan, setPayingPlan] = useState(null);
+  const [payment, setPayment] = useState(null); // open in the box
   useBackFromPayment(() => setPayingPlan(null));
 
   const loadUsage = useCallback(async () => {
@@ -108,7 +110,8 @@ const SubscriptionPlans = () => {
     setError('');
     try {
       const { data } = await axios.post(`${PAYMENT_URL}/create/`, { plan_id: plan.id });
-      window.location.assign(data.url);
+      if (data.url) window.location.assign(data.url);
+      else setPayment(data);
     } catch (requestError) {
       setPayingPlan(null);
       Swal.fire({ icon: 'error', title: 'Payment not started', text: requestError.response?.data?.message || 'Please try again.' });
@@ -116,13 +119,14 @@ const SubscriptionPlans = () => {
   };
 
   const buttonText = (plan) => {
-    if (payingPlan === plan.id) return 'Opening Stripe...';
+    if (payingPlan === plan.id) return 'Opening payment...';
     if (isCurrent(plan)) return 'Renew Plan';
     return active ? 'Change to this plan' : 'Subscribe Now';
   };
 
   return (
     <div className="subscription-wrapper">
+      {payment && <PaymentBox payment={payment} onClose={() => { setPayment(null); setPayingPlan(null); }} />}
       <div className="subscription-container">
         <PlanHero label="Plans for employers" title="Find the right people sooner">
           Choose how many jobs you want to post. Your plan starts as soon as the payment is confirmed.

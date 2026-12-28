@@ -5,6 +5,7 @@ import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../../Components/Common/Loading';
+import PaymentBox from '../../Components/Common/PaymentBox';
 import { PlanHero, PlanPromises } from '../../Components/Common/PlanExtras';
 
 const URL = `${API_URL}/api/careers/plan/`;
@@ -25,6 +26,7 @@ function CandidatePlans() {
   const [payment] = useState(params.get('payment'));
   const [plan, setPlan] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [open, setOpen] = useState(null); // the payment in the box
   useBackFromPayment(() => setBusy(false));
   const [error, setError] = useState('');
 
@@ -57,7 +59,8 @@ function CandidatePlans() {
     setError('');
     try {
       const { data } = await axios.post(`${URL}${path}/`);
-      window.location.assign(data.url);
+      if (data.url) window.location.assign(data.url);
+      else setOpen(data);
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'This did not work. Please try again.');
       setBusy(false);
@@ -69,6 +72,7 @@ function CandidatePlans() {
 
   return (
     <>
+      {open && <PaymentBox payment={open} onClose={() => { setOpen(null); setBusy(false); }} />}
       <PlanHero label="My Plan" title="Get your resume ready for the job you want">
         {plan.left} of {plan.limit} resume checks left this month.
       </PlanHero>
@@ -110,10 +114,10 @@ function CandidatePlans() {
             <button type="button" className="subscribe-button" onClick={() => goTo('portal')} disabled={busy}>Manage plan</button>
           ) : (
             <button type="button" className="subscribe-button" onClick={() => goTo('checkout')} disabled={busy || !price}>
-              {busy ? 'Opening Stripe...' : 'Get Pro'}
+              {busy ? 'Opening payment...' : 'Get Pro'}
             </button>
           )}
-          <p className="wn-muted rc-left">{price ? 'You pay on a secure Stripe page.' : 'Card payments are not set up on this site yet.'}</p>
+          <p className="wn-muted rc-left">{price ? 'Secure payment by Stripe.' : 'Card payments are not set up on this site yet.'}</p>
         </div>
       </div>
       <PlanPromises items={PROMISES} />

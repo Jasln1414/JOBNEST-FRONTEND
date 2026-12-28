@@ -44,6 +44,14 @@ a:hover > .eh-job-title { color: var(--primary); }
 .plan-promises li { display: flex; gap: 14px; }
 .plan-promises strong { color: var(--ink); }
 .plan-promises p { color: var(--muted); font-size: 14.5px; }
+.payment-box { width: min(470px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; border: 1px solid var(--line-strong); border-radius: 20px; background: #120d2b; color: #fff; box-shadow: var(--shadow-lg); }
+.payment-box::backdrop { background: rgba(8, 5, 24, .72); backdrop-filter: blur(5px); }
+.payment-box__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 11px; padding: 14px 18px; border-bottom: 1px solid rgba(255, 255, 255, .14); background: #1d1540; font-size: 18px; font-weight: 800; }
+.payment-box__head img { width: 34px; height: 34px; }
+.payment-box__head button { display: flex; margin-left: auto; padding: 8px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #fff; }
+.payment-box__head button:hover { background: rgba(255, 255, 255, .22); }
+.payment-box__form { min-height: 320px; }
+.payment-box__note { padding: 28px 22px; color: #ccd3ea; text-align: center; }
 @media (max-width: 560px) { .plan-hero { padding: 24px 20px; } }
 .plan-card h3 { font-size: 20px; text-transform: capitalize; }
 .plan-description { margin: 6px 0 18px; color: var(--muted); overflow-wrap: anywhere; }
