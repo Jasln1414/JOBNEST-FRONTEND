@@ -1,13 +1,13 @@
 import { API_URL } from '../../Api/config';
 import React, { useState, useEffect } from 'react';
 import axios from '../../Api/apiClient';
-import { Crown, IndianRupee, UserRoundCheck, Users } from 'lucide-react';
+import { Banknote, Crown, UserRoundCheck, Users } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
 } from 'recharts';
 import Pagination from '../../Components/Common/Pagination';
 import usePagination from '../../utils/usePagination';
-import { rupees } from '../../utils/planText';
+import { money, rupees } from '../../utils/planText';
 import { timeRangeOptions } from '../../Components/admin/utilities/timeRangeOptions';
 
 function Reports() {
@@ -17,6 +17,7 @@ function Reports() {
   const [userGrowthData, setUserGrowthData] = useState([]);
   const [timeRange, setTimeRange] = useState(new Date().getFullYear());
   const [totalRevenue, setTotalRevenue] = useState(0);
+  const [dollarRevenue, setDollarRevenue] = useState(0);
   const [activeSubscribers, setActiveSubscribers] = useState(0);
   const [totalPlans, setTotalPlans] = useState(0);
   const [totalSubscribers, setTotalSubscribers] = useState(0);
@@ -45,6 +46,7 @@ function Reports() {
       month: monthKey.charAt(0).toUpperCase() + monthKey.slice(1),
       no_employers: response.data[monthKey].no_employers,
       payments: response.data[monthKey].payments,
+      payments_usd: response.data[monthKey].payments_usd,
     }));
 
 
@@ -69,6 +71,7 @@ function Reports() {
       
       if (response.status === 200) {
         setTotalRevenue(response.data.total_revenue);
+        setDollarRevenue(response.data.total_revenue_usd);
         setActiveSubscribers(response.data.activeSubscribers);
         setTotalPlans(response.data.total_plans);
         setTotalSubscribers(response.data.total_subscribers);
@@ -93,8 +96,9 @@ function Reports() {
             </div>
             <div className="admin-stat-value">
               <span>{rupees(totalRevenue)}</span>
+              {dollarRevenue > 0 && <span className="dollar-revenue">{money({ amount: dollarRevenue, currency: 'USD' })}</span>}
             </div>
-            <div className="admin-stat-icon candidate-icon"><IndianRupee /></div>
+            <div className="admin-stat-icon candidate-icon"><Banknote /></div>
           </div>
 
           <div className="admin-stat-card">
@@ -157,7 +161,8 @@ function Reports() {
                     <Tooltip />
                     <Legend />
                     <Line type="monotone" dataKey="no_employers" stroke="var(--accent)" strokeWidth={2} name="Employers" />
-                    <Line type="monotone" dataKey="payments" stroke="var(--primary)" strokeWidth={2} name="Payments" />
+                    <Line type="monotone" dataKey="payments" stroke="var(--primary)" strokeWidth={2} name="Payments (₹)" />
+                    <Line type="monotone" dataKey="payments_usd" stroke="#f59e0b" strokeWidth={2} name="Payments ($)" />
                   </LineChart>
                 </ResponsiveContainer>
               ) : (
@@ -192,7 +197,7 @@ function Reports() {
                     <td>{sale.end_date ? sale.end_date.slice(0, 10) : 'N/A'}</td>
                     <td>{sale.payment?.transaction_id || 'N/A'}</td>
                     <td>{sale.status}</td>
-                    <td>{sale.payment ? rupees(sale.payment.amount) : 'N/A'}</td>
+                    <td>{sale.payment ? money({ amount: sale.payment.amount, currency: sale.payment.currency }) : 'N/A'}</td>
                   </tr>
                 ))
               ) : (

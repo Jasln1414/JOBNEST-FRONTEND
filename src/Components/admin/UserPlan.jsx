@@ -50,6 +50,7 @@ function UserPlan({ type, id }) {
   const stateText = () => {
     if (!plan) return 'No plan yet.';
     const source = plan.given ? 'given by an admin' : 'paid';
+    if (plan.given === null) return `${plan.plan} has ended${plan.ends ? ` on ${longDate(plan.ends)}` : ''}.`;
     if (plan.on_hold) return `${plan.plan} (${source}), on hold after a refund or a dispute.`;
     if (!plan.running) return `${plan.plan} (${source}) has ended${plan.ends ? ` on ${longDate(plan.ends)}` : ''}.`;
     return `${plan.plan} (${source}), ${plan.renews ? 'renews' : 'ends'} on ${longDate(plan.ends)}.`;
@@ -78,7 +79,7 @@ function UserPlan({ type, id }) {
         <button type="button" className="btn btn-danger" onClick={() => send('end')} disabled={busy}>End plan now</button>
       )}
       {plan?.running && !plan.given && plan.type === 'candidate' && (
-        <p className="wn-muted">Paid by card every month. The candidate can cancel it under My Plan.</p>
+        <p className="wn-muted">Paid. It ends by itself. To end it now, refund the payment in Stripe.</p>
       )}
     </div>
   );

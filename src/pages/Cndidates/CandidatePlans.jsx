@@ -5,6 +5,7 @@ import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../../Components/Common/Loading';
+import CurrencySwitch, { useCurrency } from '../../Components/Common/CurrencySwitch';
 import ManagePlan from '../../Components/Common/ManagePlan';
 import PaymentBox from '../../Components/Common/PaymentBox';
 import { longDate, money } from '../../utils/planText';
@@ -13,7 +14,7 @@ import { PlanHero, PlanPromises } from '../../Components/Common/PlanExtras';
 const URL = `${API_URL}/api/careers/plan/`;
 const PROMISES = [
   [ShieldCheck, 'Secure payment', 'You pay on Stripe. We never see your card number.'],
-  [CalendarX2, 'Cancel at any time', 'Pro stays active until the end of the time you paid for.'],
+  [CalendarX2, 'No automatic payment', 'You pay once. Pro ends by itself after 30 days.'],
   [FileSearch, 'Applying stays free', 'You only pay for more resume checks.'],
 ];
 
@@ -22,9 +23,8 @@ const Feature = ({ children }) => <p className="plan-feature"><Check size={17} c
 function CandidatePlans() {
   const [params, setParams] = useSearchParams();
   const [payment] = useState(params.get('payment'));
-  const [newCard] = useState(params.get('card'));
   const [managing, setManaging] = useState(false);
-  const [message, setMessage] = useState('');
+  const [currency, setCurrency] = useCurrency();
   const [plan, setPlan] = useState(null);
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(null); // the payment in the box
@@ -49,25 +49,17 @@ function CandidatePlans() {
         if (!stopped) setError('Could not load your plan. Please reload the page.');
       }
     };
-    if (newCard) {
-      axios.post(`${URL}card/`, { session_id: newCard })
-        .then(() => setMessage('Your new card is saved.'))
-        .catch((reason) => setError(reason.response?.data?.message || 'We could not check your new card. Please reload the page.'))
-        .finally(() => start(0));
-    } else {
-      start(5);
-    }
-    if (payment || newCard) setParams({}, { replace: true });
+    start(5);
+    if (payment) setParams({}, { replace: true });
     return () => { stopped = true; clearTimeout(timer); };
     // Only once, when the page opens.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const goTo = async (path) => {
+  const buy = async () => {
     setBusy(true);
     setError('');
-    setManaging(false);
     try {
-      const { data } = await axios.post(`${URL}${path}/`);
+      const { data } = await axios.post(`${URL}checkout/`, { currency });
       if (data.url) window.location.assign(data.url);
       else setOpen(data);
     } catch (requestError) {
@@ -77,7 +69,8 @@ function CandidatePlans() {
   };
 
   if (!plan) return error ? <div className="error-container" role="alert">{error}</div> : <Loading />;
-  const { is_pro: isPro, price } = plan;
+  const { is_pro: isPro, prices } = plan;
+  const price = prices && { amount: prices[currency], currency };
 
   return (
     <>
@@ -86,8 +79,6 @@ function CandidatePlans() {
         <ManagePlan
           plan={plan}
           onClose={() => setManaging(false)}
-          onChange={(change) => setPlan((before) => ({ ...before, ...change }))}
-          onChangeCard={() => goTo('card')}
         />
       )}
       <PlanHero label="My Plan" title="Get your resume ready for the job you want">
@@ -98,11 +89,8 @@ function CandidatePlans() {
       )}
       {payment === 'cancelled' && !isPro && <p className="rc-note" role="status">You left the payment page. Nothing was charged.</p>}
       {plan.on_hold && <p className="status-message status-error" role="alert">Your plan is on hold. Please contact support.</p>}
-      {['past_due', 'unpaid'].includes(plan.status) && (
-        <p className="status-message status-error" role="alert">Your last payment failed. Open &quot;Manage plan&quot; to update your card.</p>
-      )}
-      {message && <p className="status-message" role="status">{message}</p>}
       {error && <p className="error-message" role="alert">{error}</p>}
+      {!isPro && prices && <CurrencySwitch value={currency} onChange={setCurrency} disabled={busy} />}
       <div className="plans-grid rc-plans">
         <div className={`plan-card ${isPro ? '' : 'plan-active'}`}>
           {!isPro && <div className="current-plan-badge">CURRENT PLAN</div>}
@@ -121,18 +109,18 @@ function CandidatePlans() {
           <span className="stat-icon plan-icon"><Crown aria-hidden="true" /></span>
           <h3>Pro</h3>
           <p className="plan-description">For an active job search</p>
-          {price && <p className="plan-price">{money(price)}<span> / {price.interval}</span></p>}
+          {price && <p className="plan-price">{money(price)}<span> / 30 days</span></p>}
           <div className="plan-pricing">
             <Feature>Everything in Free</Feature>
             <Feature>{plan.pro_checks} resume checks a month</Feature>
-            <Feature>Cancel at any time</Feature>
+            <Feature>One payment, no renewal</Feature>
           </div>
-          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.cancelled || plan.given ? 'Ends' : 'Renews'} on {longDate(plan.ends)}</p>}
+          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.renews ? 'Renews' : 'Ends'} on {longDate(plan.ends)}</p>}
           {plan.given && isPro && <p className="rc-note">WorkNest gave you this plan. You can buy the next one when it has ended.</p>}
-          {plan.given && isPro ? null : plan.can_manage && plan.status !== 'canceled' ? (
+          {plan.given && isPro ? null : plan.can_manage ? (
             <button type="button" className="subscribe-button" onClick={() => setManaging(true)} disabled={busy}>Manage plan</button>
           ) : (
-            <button type="button" className="subscribe-button" onClick={() => goTo('checkout')} disabled={busy || !price}>
+            <button type="button" className="subscribe-button" onClick={buy} disabled={busy || !price}>
               {busy ? 'Opening payment...' : 'Get Pro'}
             </button>
           )}

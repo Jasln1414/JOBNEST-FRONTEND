@@ -4,9 +4,10 @@ import Swal from 'sweetalert2';
 import { BriefcaseBusiness, CalendarDays, CalendarClock, Check, Crown, Layers, RefreshCwOff, Rocket, ShieldCheck, Sprout } from 'lucide-react';
 import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
-import { jobsText, rupees } from '../../utils/planText';
+import { jobsText, money } from '../../utils/planText';
 import useBackFromPayment from '../../utils/useBackFromPayment';
 import Loading from '../Common/Loading';
+import CurrencySwitch, { useCurrency } from '../Common/CurrencySwitch';
 import PaymentBox from '../Common/PaymentBox';
 import { PlanHero, PlanPromises } from '../Common/PlanExtras';
 
@@ -38,6 +39,7 @@ const SubscriptionPlans = () => {
   const [plans, setPlans] = useState(null);
   const [usage, setUsage] = useState(null);
   const [error, setError] = useState('');
+  const [currency, setCurrency] = useCurrency();
   const [payingPlan, setPayingPlan] = useState(null);
   const [payment, setPayment] = useState(null); // open in the box
   useBackFromPayment(() => setPayingPlan(null));
@@ -81,6 +83,7 @@ const SubscriptionPlans = () => {
     // Only once, when the page opens.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const priceOf = (plan) => (currency === 'USD' ? plan.price_usd : plan.price);
   const active = Boolean(usage?.has_active_subscription);
   const isCurrent = (plan) => active && usage.subscription_plan_id === plan.id;
   const planName = active ? usage.subscription_plan : usage?.renewal_subscription_plan;
@@ -94,7 +97,7 @@ const SubscriptionPlans = () => {
     setPayingPlan(plan.id);
     setError('');
     try {
-      const { data } = await axios.post(`${PAYMENT_URL}/create/`, { plan_id: plan.id });
+      const { data } = await axios.post(`${PAYMENT_URL}/create/`, { plan_id: plan.id, currency });
       if (data.url) window.location.assign(data.url);
       else setPayment(data);
     } catch (requestError) {
@@ -106,6 +109,7 @@ const SubscriptionPlans = () => {
   const buttonText = (plan) => {
     if (payingPlan === plan.id) return 'Opening payment...';
     if (isCurrent(plan)) return `Active until ${dateText(usage.subscription_end_date)}`;
+    if (!active && !priceOf(plan)) return 'Only sold in rupees';
     return active ? `Available after ${dateText(usage.subscription_end_date)}` : 'Subscribe Now';
   };
 
@@ -154,7 +158,7 @@ const SubscriptionPlans = () => {
                   {active && !noJobsLeft && `Your ${planToRenew.name} plan ends on ${dateText(usage.subscription_end_date)}. You can choose the next one after that.`}
                 </p>
                 {!active && (
-                  <button type="button" className="renew-button" onClick={() => buy(planToRenew)} disabled={Boolean(payingPlan)}>
+                  <button type="button" className="renew-button" onClick={() => buy(planToRenew)} disabled={Boolean(payingPlan) || !priceOf(planToRenew)}>
                     {`Renew ${planToRenew.name}`}
                   </button>
                 )}
@@ -168,6 +172,7 @@ const SubscriptionPlans = () => {
         {!plans && <Loading />}
         {plans?.length === 0 && !error && <div className="no-plans-message"><p>No subscription plans available.</p></div>}
 
+        {plans?.length > 0 && <CurrencySwitch value={currency} onChange={setCurrency} disabled={Boolean(payingPlan)} />}
         <div className="plans-grid">
           {plans?.map((plan) => {
             const Icon = ICONS[plan.name.toLowerCase()] || Layers;
@@ -180,7 +185,7 @@ const SubscriptionPlans = () => {
               <h3>{plan.name}</h3>
               <p className="plan-description">{plan.description}</p>
               <div className="plan-pricing">
-                <p className="plan-price">{rupees(plan.price)}<span> / {plan.duration} days</span></p>
+                {priceOf(plan) && <p className="plan-price">{money({ amount: priceOf(plan), currency })}<span> / {plan.duration} days</span></p>}
                 <p className="plan-feature"><Check size={17} className="feature-check" /> {jobsText(plan.job_limit)} to post</p>
                 <p className="plan-feature"><Check size={17} className="feature-check" /> Active for {plan.duration} days</p>
                 <p className="plan-feature"><Check size={17} className="feature-check" /> Premium Support</p>
@@ -189,7 +194,7 @@ const SubscriptionPlans = () => {
                 type="button"
                 className="subscribe-button"
                 onClick={() => buy(plan)}
-                disabled={Boolean(payingPlan) || !usage || active}
+                disabled={Boolean(payingPlan) || !usage || active || !priceOf(plan)}
               >
                 {buttonText(plan)}
               </button>

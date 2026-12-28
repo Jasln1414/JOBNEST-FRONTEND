@@ -5,7 +5,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 import RunningPlans from '../../Components/admin/RunningPlans';
-import { rupees, UNLIMITED_JOBS } from '../../utils/planText';
+import { money, rupees, UNLIMITED_JOBS } from '../../utils/planText';
 
 const SubscriptionPlanManager = () => {
   const baseURL = `${API_URL}/`;
@@ -25,6 +25,7 @@ const SubscriptionPlanManager = () => {
       name: ALLOWED_PLAN_NAMES.BASIC,
       description: '',
       price: '',
+      price_usd: '',
       job_limit: '',
     },
     isModalOpen: false,
@@ -145,12 +146,14 @@ const SubscriptionPlanManager = () => {
               : ALLOWED_PLAN_NAMES.BASIC,
             description: plan.description || '',
             price: plan.price ? parseFloat(plan.price).toString() : '',
+            price_usd: plan.price_usd ? plan.price_usd.toString() : '',
             job_limit: plan.job_limit ? plan.job_limit.toString() : '',
           }
         : {
             name: unusedNames[0],
             description: '',
             price: '',
+            price_usd: '',
             job_limit: '',
           },
       isModalOpen: true,
@@ -170,6 +173,7 @@ const SubscriptionPlanManager = () => {
     if (!Object.values(ALLOWED_PLAN_NAMES).includes(name))
       return `Plan name must be one of: ${Object.values(ALLOWED_PLAN_NAMES).join(', ')}`;
     if (isNaN(price) || parseFloat(price) <= 0) return 'Price must be a positive number.';
+    if (formData.price_usd && !(parseFloat(formData.price_usd) >= 0.5)) return 'The dollar price must be at least $0.50.';
     if (!/^\d+$/.test(job_limit) || parseInt(job_limit, 10) <= 0) return 'Job limit must be a positive integer.';
     return null;
   };
@@ -185,6 +189,7 @@ const SubscriptionPlanManager = () => {
     const payload = {
       ...formData,
       price: parseFloat(formData.price),
+      price_usd: formData.price_usd ? parseFloat(formData.price_usd) : null,
       job_limit: parseInt(formData.job_limit, 10),
     };
     try {
@@ -280,6 +285,7 @@ const SubscriptionPlanManager = () => {
               <th>Name</th>
               <th>Description</th>
               <th>Price (₹)</th>
+              <th>Price ($)</th>
               <th>Duration (Days)</th>
               <th>Job Limit</th>
               <th>Actions</th>
@@ -288,13 +294,13 @@ const SubscriptionPlanManager = () => {
           <tbody>
             {loading && !plans.length ? (
               <tr>
-                <td colSpan="6" className="loading-cell">
+                <td colSpan="7" className="loading-cell">
                   <div className="spinner"></div> Loading plans...
                 </td>
               </tr>
             ) : plans.length === 0 ? (
               <tr>
-                <td colSpan="6" className="no-data">
+                <td colSpan="7" className="no-data">
                   No subscription plans found.
                 </td>
               </tr>
@@ -305,7 +311,8 @@ const SubscriptionPlanManager = () => {
                   <td data-label="Description" className="description-cell">
                     {plan.description}
                   </td>
-                  <td data-label="Price">{rupees(plan.price)}</td>
+                  <td data-label="Price (₹)">{rupees(plan.price)}</td>
+                  <td data-label="Price ($)">{plan.price_usd ? money({ amount: plan.price_usd, currency: 'USD' }) : 'Not set'}</td>
                   <td data-label="Duration">{plan.duration}</td>
                   <td data-label="Job Limit">{plan.job_limit === UNLIMITED_JOBS ? 'Unlimited' : plan.job_limit}</td>
                   <td data-label="Actions" className="actions-cell">
@@ -388,6 +395,19 @@ const SubscriptionPlanManager = () => {
                     placeholder="0.00"
                     required
                     aria-required="true"
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="plan-price-usd">Price ($)</label>
+                  <input
+                    id="plan-price-usd"
+                    name="price_usd"
+                    type="number"
+                    min="0.5"
+                    step="0.01"
+                    value={formData.price_usd}
+                    onChange={handleChange}
+                    placeholder="Empty: only rupees"
                   />
                 </div>
                 <div className="form-group">
