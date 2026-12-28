@@ -8,6 +8,7 @@ import usePagination from '../../utils/usePagination';
 import BlinkingArrow from './utilities/BlinkingArow';
 import { takeSearch } from '../../utils/pendingSearch';
 import SearchBox from './utilities/SearchBox';
+import JobsForYou from './utilities/JobsForYou';
 import QuickFilterDropdowns, { applyAdvancedFilters } from './utilities/Filter';
 
 
@@ -53,12 +54,14 @@ const toQuery = ({ keyword, location, suggestionType, near }) => {
 // The backend sends the results in pages of at most 100
 const fetchAllResults = async (query) => {
   const jobs = [];
+  let corrected = {};
   for (let page = 1; ; page++) {
     const { data } = await axios.get(`${API_URL}/api/empjob/search/`, {
       params: { ...query, page, page_size: 100 },
     });
     jobs.push(...data.results);
-    if (!data.next) return jobs;
+    corrected = data.corrected || {};
+    if (!data.next) return { jobs, corrected };
   }
 };
 
@@ -66,6 +69,7 @@ function CandidateHome() {
   const [jobData, setJobData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [corrected, setCorrected] = useState({});
   const [searchPerformed, setSearchPerformed] = useState(false);
   const [searchParams, setSearchParams] = useState(EMPTY_SEARCH);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -82,12 +86,15 @@ function CandidateHome() {
     setSearchPerformed(Object.keys(query).length > 0);
     setPage(1);
     try {
-      const jobs = await fetchAllResults(query);
-      if (search === latestSearch.current) setJobData(jobs);
+      const found = await fetchAllResults(query);
+      if (search !== latestSearch.current) return;
+      setJobData(found.jobs);
+      setCorrected(found.corrected);
     } catch (error) {
       if (search !== latestSearch.current) return;
       console.error('Error loading jobs:', error.message);
       setJobData([]);
+      setCorrected({});
       setError('Jobs could not be loaded. Please try again.');
     } finally {
       if (search === latestSearch.current) setLoading(false);
@@ -115,6 +122,8 @@ function CandidateHome() {
     setFilters(newFilters);
     setPage(1);
   };
+
+  const correction = [corrected.search, corrected.location].filter(Boolean).join(', ');
 
   const showAllJobs = () => {
     setSearchParams(EMPTY_SEARCH);
@@ -167,6 +176,8 @@ function CandidateHome() {
         </div>
       ) : !error && (
         <div className="jobs-content-area">
+          {!searchPerformed && <JobsForYou />}
+          {correction && <p className="search-correction" role="status">Showing results for <strong>{correction}</strong></p>}
           <div className="search-status">
             <p className="activejobs">
               {filteredJobs.length} active job{filteredJobs.length !== 1 ? 's' : ''} found
@@ -183,19 +194,8 @@ function CandidateHome() {
               pageItems.map((job) => (
                 <JobCard
                   key={job.id}
-                  id={job.id}
-                  img={job.employer?.profile_pic}
-                  title={job.title}
-                  posted={job.posteDate}
-                  applybefore={job.applyBefore}
-                  emp_name={job.employer?.company_name || job.employer?.user_full_name || 'Company'}
-                  experience={job.experience}
-                  jobmode={job.jobmode}
-                  jobtype={job.jobtype}
-                  location={job.location}
+                  {...JobCard.fromJob(job)}
                   distance={searchParams.near ? job.distance_km : null}
-                  companyType={job.company_type}
-                  salary={job.lpa}
                 />
               ))
             ) : (

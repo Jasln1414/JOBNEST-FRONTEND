@@ -22,6 +22,7 @@ function JobCard({
   emp_name,
   distance = null,
   companyType = '',
+  matches = [],
 }) {
   const postDate = new Date(posted || posteDate || NaN);
   const postedText = Number.isNaN(postDate.getTime()) ? null : formatDistanceToNow(postDate, { addSuffix: true });
@@ -42,6 +43,7 @@ function JobCard({
         <li><Banknote aria-hidden="true" />{salaryText(salary, 'Negotiable')}</li>
         <li><Laptop aria-hidden="true" />{jobmode || 'Work mode not specified'}</li>
       </ul>
+      {matches.length > 0 && <p className="job-card-matches">Matches your skills: <strong>{matches.join(', ')}</strong></p>}
       <p className="job-card-dates">
         {postedText && <span>Posted {postedText}</span>}
         <span>Apply before {applybefore || 'any time'}</span>
@@ -72,6 +74,23 @@ JobCard.propTypes = {
   emp_name: PropTypes.string,
   distance: PropTypes.number,
   companyType: PropTypes.string,
+  matches: PropTypes.arrayOf(PropTypes.string),
 };
+
+// The card of a job as the search sends it
+JobCard.fromJob = (job) => ({
+  id: job.id,
+  img: job.employer?.profile_pic,
+  title: job.title,
+  posted: job.posteDate,
+  applybefore: job.applyBefore,
+  emp_name: job.employer?.company_name || job.employer?.user_full_name || 'Company',
+  experience: job.experience,
+  jobmode: job.jobmode,
+  jobtype: job.jobtype,
+  location: job.location,
+  companyType: job.company_type,
+  salary: job.lpa,
+});
 
 export default JobCard;

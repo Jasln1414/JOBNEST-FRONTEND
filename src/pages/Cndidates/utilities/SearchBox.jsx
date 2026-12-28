@@ -149,7 +149,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
               value={searchParams.keyword}
               onChange={onInputChange}
               className="search-input"
-              placeholder="Job title, keywords, or company"
+              placeholder="Job title, skill, company or place"
               autoComplete="off"
             />
             {activeField === 'keyword' && suggestions.length > 0 && (
