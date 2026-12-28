@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, FileSearch, Lightbulb, MessageCircleQuestion, Sparkles, TriangleAlert } from 'lucide-react';
+import { checksText } from '../../utils/planText';
 import { API_URL } from '../../Api/config';
 import axios from '../../Api/apiClient';
 import Loading from '../../Components/Common/Loading';
@@ -142,8 +143,8 @@ function ResumeCheck() {
               <p className="rc-note">Upload your resume (PDF) first. <Link to="/candidate/profile">Go to my profile</Link></p>
             )}
             {error && <p className="error-message" role="alert">{error}</p>}
-            <p className="wn-muted rc-left">{info.left} of {info.limit} checks left this month.</p>
-            {!info.is_pro && <Link to="/candidate/plans" className="rc-more"><Sparkles size={16} aria-hidden="true" /> Get more checks with Pro</Link>}
+            <p className="wn-muted rc-left">{checksText(info.limit) === 'Unlimited' ? 'Unlimited checks.' : `${info.left} of ${info.limit} checks left this month.`}</p>
+            {!info.is_pro && <Link to="/candidate/plans" className="rc-more"><Sparkles size={16} aria-hidden="true" /> Get more checks with a plan</Link>}
           </form>
           {others.length > 0 && (
             <section className="wn-card pf-card">

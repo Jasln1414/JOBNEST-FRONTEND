@@ -74,3 +74,6 @@
 .running-plans { margin-top: 36px; }
 .running-plans h2 { font-size: 20px; }
 .dollar-revenue { display: block; margin-top: 4px; }
+.candidate-plans { margin-top: 32px; }
+.on-sale { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.on-sale input { width: 18px; height: 18px; }

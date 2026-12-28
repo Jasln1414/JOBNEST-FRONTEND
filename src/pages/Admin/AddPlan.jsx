@@ -4,6 +4,7 @@ import axios from '../../Api/apiClient';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
+import CandidatePlanManager from '../../Components/admin/CandidatePlanManager';
 import RunningPlans from '../../Components/admin/RunningPlans';
 import { money, rupees, UNLIMITED_JOBS } from '../../utils/planText';
 
@@ -271,6 +272,7 @@ const SubscriptionPlanManager = () => {
 
   return (
     <>
+      <h2>Employer plans</h2>
       <div className="table-responsive">
         <div className="button-container">
           {unusedNames.length === 0 && <p className="wn-muted">All three plans exist. Edit a plan to change its price or job limit.</p>}
@@ -338,6 +340,8 @@ const SubscriptionPlanManager = () => {
           </tbody>
         </table>
       </div>
+
+      <CandidatePlanManager />
 
       <RunningPlans />
 

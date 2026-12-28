@@ -25,9 +25,9 @@ function ManagePlan({ plan, onClose }) {
     <SmallWindow label="Your plan" onClose={onClose}>
       <div className="manage-plan">
         <section className="manage-plan__top">
-          <p>WorkNest Pro</p>
+          <p>WorkNest {plan.plan}</p>
           {plan.ends && <strong>{longDate(plan.ends)}</strong>}
-          <p>{plan.renews ? 'Your plan renews on this day.' : 'Your plan ends by itself on this day. Nothing more is charged. You can buy the next month after that.'}</p>
+          <p>{plan.renews ? 'Your plan renews on this day.' : 'Your plan ends by itself on this day. Nothing more is charged. You can choose your next plan after that.'}</p>
         </section>
         {error && <p className="manage-plan__error" role="alert">{error}</p>}
         <section>

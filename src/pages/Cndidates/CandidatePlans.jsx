@@ -8,13 +8,13 @@ import Loading from '../../Components/Common/Loading';
 import CurrencySwitch, { useCurrency } from '../../Components/Common/CurrencySwitch';
 import ManagePlan from '../../Components/Common/ManagePlan';
 import PaymentBox from '../../Components/Common/PaymentBox';
-import { longDate, money } from '../../utils/planText';
+import { checksText, longDate, money } from '../../utils/planText';
 import { PlanHero, PlanPromises } from '../../Components/Common/PlanExtras';
 
 const URL = `${API_URL}/api/careers/plan/`;
 const PROMISES = [
   [ShieldCheck, 'Secure payment', 'You pay on Stripe. We never see your card number.'],
-  [CalendarX2, 'No automatic payment', 'You pay once. Pro ends by itself after 30 days.'],
+  [CalendarX2, 'No automatic payment', 'You pay once. Your plan ends by itself after 30 days.'],
   [FileSearch, 'Applying stays free', 'You only pay for more resume checks.'],
 ];
 
@@ -55,11 +55,11 @@ function CandidatePlans() {
     // Only once, when the page opens.
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const buy = async () => {
-    setBusy(true);
+  const buy = async (chosen) => {
+    setBusy(chosen.id);
     setError('');
     try {
-      const { data } = await axios.post(`${URL}checkout/`, { currency });
+      const { data } = await axios.post(`${URL}checkout/`, { plan_id: chosen.id, currency });
       if (data.url) window.location.assign(data.url);
       else setOpen(data);
     } catch (requestError) {
@@ -69,8 +69,8 @@ function CandidatePlans() {
   };
 
   if (!plan) return error ? <div className="error-container" role="alert">{error}</div> : <Loading />;
-  const { is_pro: isPro, prices } = plan;
-  const price = prices && { amount: prices[currency], currency };
+  const isPro = plan.is_pro;
+  const priceOf = (item) => ({ amount: currency === 'USD' ? item.price_usd : item.price, currency });
 
   return (
     <>
@@ -82,15 +82,16 @@ function CandidatePlans() {
         />
       )}
       <PlanHero label="My Plan" title="Get your resume ready for the job you want">
-        {plan.left} of {plan.limit} resume checks left this month.
+        {checksText(plan.limit) === 'Unlimited' ? 'Unlimited resume checks.' : `${plan.left} of ${plan.limit} resume checks left this month.`}
       </PlanHero>
       {payment === 'done' && (
-        <p className="status-message" role="status">{isPro ? 'Payment received. Pro is active.' : 'Waiting for Stripe to confirm your payment...'}</p>
+        <p className="status-message" role="status">{isPro ? `Payment received. ${plan.plan} is active.` : 'Waiting for Stripe to confirm your payment...'}</p>
       )}
       {payment === 'cancelled' && !isPro && <p className="rc-note" role="status">You left the payment page. Nothing was charged.</p>}
       {plan.on_hold && <p className="status-message status-error" role="alert">Your plan is on hold. Please contact support.</p>}
       {error && <p className="error-message" role="alert">{error}</p>}
-      {!isPro && prices && <CurrencySwitch value={currency} onChange={setCurrency} disabled={busy} />}
+      {!isPro && plan.can_pay && plan.plans.length > 0 && <CurrencySwitch value={currency} onChange={setCurrency} disabled={Boolean(busy)} />}
+      {!isPro && !plan.on_hold && plan.plan && <p className="rc-note" role="status">Your {plan.plan} plan has ended. Choose your next plan below.</p>}
       <div className="plans-grid rc-plans">
         <div className={`plan-card ${isPro ? '' : 'plan-active'}`}>
           {!isPro && <div className="current-plan-badge">CURRENT PLAN</div>}
@@ -104,28 +105,36 @@ function CandidatePlans() {
             <Feature>{plan.free_checks} resume checks a month</Feature>
           </div>
         </div>
-        <div className={`plan-card plan-featured ${isPro ? 'plan-active' : ''}`}>
-          <div className={isPro ? 'current-plan-badge' : 'popular-badge'}>{isPro ? 'CURRENT PLAN' : 'MORE CHECKS'}</div>
-          <span className="stat-icon plan-icon"><Crown aria-hidden="true" /></span>
-          <h3>Pro</h3>
-          <p className="plan-description">For an active job search</p>
-          {price && <p className="plan-price">{money(price)}<span> / 30 days</span></p>}
-          <div className="plan-pricing">
-            <Feature>Everything in Free</Feature>
-            <Feature>{plan.pro_checks} resume checks a month</Feature>
-            <Feature>One payment, no renewal</Feature>
-          </div>
-          {isPro && plan.ends && <p className="wn-muted rc-left">{plan.renews ? 'Renews' : 'Ends'} on {longDate(plan.ends)}</p>}
-          {plan.given && isPro && <p className="rc-note">WorkNest gave you this plan. You can buy the next one when it has ended.</p>}
-          {plan.given && isPro ? null : plan.can_manage ? (
-            <button type="button" className="subscribe-button" onClick={() => setManaging(true)} disabled={busy}>Manage plan</button>
-          ) : (
-            <button type="button" className="subscribe-button" onClick={buy} disabled={busy || !price}>
-              {busy ? 'Opening payment...' : 'Get Pro'}
-            </button>
-          )}
-          <p className="wn-muted rc-left">{price ? 'Secure payment by Stripe.' : 'Card payments are not set up on this site yet.'}</p>
-        </div>
+        {plan.plans.map((item) => {
+          const mine = isPro && item.id === plan.plan_id;
+          const price = priceOf(item);
+          return (
+            <div key={item.id} className={`plan-card plan-featured ${mine ? 'plan-active' : ''}`}>
+              {mine && <div className="current-plan-badge">CURRENT PLAN</div>}
+              <span className="stat-icon plan-icon"><Crown aria-hidden="true" /></span>
+              <h3>{item.name}</h3>
+              <p className="plan-description">{item.description}</p>
+              <p className="plan-price">{price.amount ? <>{money(price)}<span> / 30 days</span></> : <span>Only sold in rupees</span>}</p>
+              <div className="plan-pricing">
+                <Feature>Everything in Free</Feature>
+                <Feature>{checksText(item.checks)} resume checks a month</Feature>
+                <Feature>One payment, no renewal</Feature>
+              </div>
+              {mine && plan.ends && <p className="wn-muted rc-left">{plan.renews ? 'Renews' : 'Ends'} on {longDate(plan.ends)}</p>}
+              {mine && plan.given && <p className="rc-note">WorkNest gave you this plan. You can choose the next one when it has ended.</p>}
+              {mine && plan.can_manage && (
+                <button type="button" className="subscribe-button" onClick={() => setManaging(true)}>Manage plan</button>
+              )}
+              {!isPro && (
+                <button type="button" className="subscribe-button" onClick={() => buy(item)} disabled={Boolean(busy) || !plan.can_pay || !price.amount}>
+                  {busy === item.id ? 'Opening payment...' : `Get ${item.name}`}
+                </button>
+              )}
+              {isPro && !mine && <p className="wn-muted rc-left">You can choose this when your {plan.plan} plan has ended.</p>}
+              {!isPro && <p className="wn-muted rc-left">{plan.can_pay ? 'Secure payment by Stripe.' : 'Card payments are not set up on this site yet.'}</p>}
+            </div>
+          );
+        })}
       </div>
       <PlanPromises items={PROMISES} />
     </>

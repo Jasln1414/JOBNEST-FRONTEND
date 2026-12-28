@@ -12,3 +12,5 @@ export const money = ({ amount, currency }) => new Intl.NumberFormat(undefined, 
 }).format(amount);
 
 export const longDate = (value) => new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+
+export const checksText = (checks) => (checks === UNLIMITED_JOBS ? 'Unlimited' : checks);
