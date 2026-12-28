@@ -9,6 +9,7 @@ import Drawer from 'react-modern-drawer';
 import Swal from 'sweetalert2';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { PostJobValidationSchema, initialValue, salaryRange, tidyTitle } from '../../validation/PostJobValidation';
+import CityList from '../../Components/Employer/CityList';
 import FocusFirstError from '../../Components/Common/FocusFirstError';
 import { questionData, typeLabel } from '../../utils/questionTypes';
 
@@ -117,23 +118,24 @@ function PostJob() {
                   </div>
 
                   <div className="input-group">
-                    <Field name="location" placeholder=" " />
+                    <Field name="location" placeholder=" " list="cities" autoComplete="off" />
+                    <CityList id="cities" />
                     <label>Location</label>
                     <ErrorMessage name="location" component="div" className="error-message" />
                     <button type="button" className="near-me__button" onClick={togglePosition} aria-pressed={Boolean(position)}>
                       <LocateFixed size={17} aria-hidden="true" /> {position ? 'Map position added' : 'The job is where I am now'}
                     </button>
-                    <p className="wn-muted near-me__note">{positionError || 'Optional. Candidates nearby can then find it. Saved to about 1 km.'}</p>
+                    <p className="wn-muted near-me__note">{positionError || 'Write the city and state, such as Tampa, FL. Candidates nearby then find the job. The button is only for a more exact place.'}</p>
                   </div>
 
                   <div className="input-group">
-                    <Field name="saleryfrom" type="text" placeholder="₹4 LPA or ₹20K" />
+                    <Field name="saleryfrom" type="text" placeholder="$20/hour or ₹4 LPA" />
                     <label>Salary From</label>
                     <ErrorMessage name="saleryfrom" component="div" className="error-message" />
                   </div>
 
                   <div className="input-group">
-                    <Field name="saleryto" type="text" placeholder="₹6 LPA or ₹30K" />
+                    <Field name="saleryto" type="text" placeholder="$30/hour or ₹6 LPA" />
                     <label>Salary To</label>
                     <ErrorMessage name="saleryto" component="div" className="error-message" />
                   </div>

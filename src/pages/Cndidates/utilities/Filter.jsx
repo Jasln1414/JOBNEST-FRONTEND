@@ -542,7 +542,7 @@
 
 
 
-import { splitSalary, yearlyLakhs } from '../../../utils/salary';
+import { hourlyDollars, splitSalary, yearlyLakhs } from '../../../utils/salary';
 import { COMPANY_TYPES } from '../../../utils/companyTypes';
 import React, { useState, useEffect, useRef } from 'react';
 import { FiFilter, FiChevronDown, FiCheck, FiX, FiRefreshCw } from 'react-icons/fi';
@@ -551,6 +551,13 @@ import { parseISO, isValid, subDays } from 'date-fns'; // For robust date handli
 
 // Helper function to parse date strings
 const MAX_LAKHS = 50;
+
+// The salary can be chosen per year in lakhs of rupees, or per hour in dollars
+const SALARY_UNITS = {
+  year: { name: '₹ per year', max: MAX_LAKHS, amount: yearlyLakhs, text: (value) => `₹${value} LPA` },
+  hour: { name: '$ per hour', max: 100, amount: hourlyDollars, text: (value) => `$${value}/hour` },
+};
+const salaryUnit = (filters) => SALARY_UNITS[filters.salaryUnit] || SALARY_UNITS.year;
 
 const parseDate = (dateStr) => {
   if (!dateStr) return null;
@@ -643,10 +650,11 @@ export const applyAdvancedFilters = (currentFilters = {}, jobData = []) => {
   // Salary filtering
   if (currentFilters.salary && currentFilters.salary > 0) {
     const wanted = Number(currentFilters.salary);
+    const { amount } = salaryUnit(currentFilters);
     filteredResults = filteredResults.filter((job) => {
       // The top of the range decides: "4 - 8 LPA" can pay 6. Jobs without a salary cannot be compared.
       const [from, to] = splitSalary(job.lpa);
-      return Math.max(yearlyLakhs(from), yearlyLakhs(to)) >= wanted;
+      return Math.max(amount(from), amount(to)) >= wanted;
     });
   }
 
@@ -747,7 +755,7 @@ function QuickFilterDropdowns({
 
   useEffect(() => {
     const count = Object.entries(filters).filter(
-      ([, value]) => value !== '' && value !== undefined && value !== 0
+      ([key, value]) => key !== 'salaryUnit' && value !== '' && value !== undefined && value !== 0
     ).length;
     setActiveFilterCount(count);
   }, [filters]);
@@ -824,7 +832,8 @@ function QuickFilterDropdowns({
     setOpenDropdown(null);
   };
 
-  const formatSalary = (value) => (Number(value) ? `₹${value} LPA or more` : 'Any salary');
+  const unit = salaryUnit(filters);
+  const formatSalary = (value) => (Number(value) ? `${unit.text(value)} or more` : 'Any salary');
 
   return (
     <div className="qf" ref={dropdownContainerRef}>
@@ -858,22 +867,35 @@ function QuickFilterDropdowns({
               </div>
               {filter.isSalary ? (
                 <div className="qf-salary">
+                  <div className="qf-salary__types">
+                    {Object.entries(SALARY_UNITS).map(([key, { name }]) => (
+                      <button
+                        type="button"
+                        key={key}
+                        className={name === unit.name ? 'is-active' : ''}
+                        aria-pressed={name === unit.name}
+                        onClick={() => setFilters({ ...filters, salaryUnit: key, salary: 0 })}
+                      >
+                        {name}
+                      </button>
+                    ))}
+                  </div>
                   <strong>{formatSalary(tempSalaryValue)}</strong>
                   <input
                     type="range"
                     min="0"
-                    max={MAX_LAKHS}
+                    max={unit.max}
                     step={1}
                     value={tempSalaryValue}
                     onChange={handleSalaryChange}
                     onMouseUp={handleSalaryChangeEnd}
                     onTouchEnd={handleSalaryChangeEnd}
                     onKeyUp={handleSalaryChangeEnd}
-                    aria-label="Minimum salary in lakhs per year"
+                    aria-label={`Minimum salary, ${unit.name}`}
                   />
                   <div className="qf-salary__range">
                     <span>Any</span>
-                    <span>₹{MAX_LAKHS} LPA</span>
+                    <span>{unit.text(unit.max)}</span>
                   </div>
                 </div>
               ) : (

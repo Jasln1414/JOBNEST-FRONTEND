@@ -4,6 +4,7 @@ import { IoMdClose } from 'react-icons/io';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
 import { PostJobValidationSchema, salaryRange, tidyTitle } from '../../validation/PostJobValidation';
 import { splitSalary } from '../../utils/salary';
+import CityList from './CityList';
 import FocusFirstError from '../Common/FocusFirstError';
 import { toast } from 'react-toastify';
 import axios from '../../Api/apiClient';
@@ -104,8 +105,11 @@ function JobDetailModal({ setModal, jobData, onUpdate }) {
                         type="text"
                         id="location"
                         name="location"
+                        list="edit-cities"
+                        autoComplete="off"
                         className={`jd-form-input ${errors.location && touched.location ? 'error' : ''}`}
                       />
+                      <CityList id="edit-cities" />
                       <ErrorMessage name="location" component="div" className="jd-error" />
                     </div>
                   </div>
@@ -117,7 +121,7 @@ function JobDetailModal({ setModal, jobData, onUpdate }) {
                         type="text"
                         id="saleryfrom"
                         name="saleryfrom"
-                        placeholder="e.g., ₹4 LPA or ₹20K"
+                        placeholder="e.g., $20/hour or ₹4 LPA"
                         className={`jd-form-input ${errors.saleryfrom && touched.saleryfrom ? 'error' : ''}`}
                       />
                       <ErrorMessage name="saleryfrom" component="div" className="jd-error" />
@@ -129,7 +133,7 @@ function JobDetailModal({ setModal, jobData, onUpdate }) {
                         type="text"
                         id="saleryto"
                         name="saleryto"
-                        placeholder="e.g., ₹6 LPA or ₹30K"
+                        placeholder="e.g., $30/hour or ₹6 LPA"
                         className={`jd-form-input ${errors.saleryto && touched.saleryto ? 'error' : ''}`}
                       />
                       <ErrorMessage name="saleryto" component="div" className="jd-error" />

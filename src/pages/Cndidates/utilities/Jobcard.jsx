@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { formatDistanceToNow } from 'date-fns';
 import { Banknote, Briefcase, Laptop, MapPin } from 'lucide-react';
 import Avatar from '../../../Components/Common/Avatar';
+import { milesText } from '../../../utils/miles';
 import salaryText from '../../../utils/salaryText';
 
 function JobCard({
@@ -38,7 +39,7 @@ function JobCard({
         </div>
       </div>
       <ul className="job-card-details">
-        <li><MapPin aria-hidden="true" />{location || 'Location not specified'}{distance !== null && `, about ${Math.round(distance)} km away`}</li>
+        <li><MapPin aria-hidden="true" />{location || 'Location not specified'}{distance !== null && `, ${milesText(distance)} away`}</li>
         <li><Briefcase aria-hidden="true" />{experience || 'Experience not specified'}</li>
         <li><Banknote aria-hidden="true" />{salaryText(salary, 'Negotiable')}</li>
         <li><Laptop aria-hidden="true" />{jobmode || 'Work mode not specified'}</li>

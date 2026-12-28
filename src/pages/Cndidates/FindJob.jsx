@@ -8,13 +8,14 @@ import usePagination from '../../utils/usePagination';
 import BlinkingArrow from './utilities/BlinkingArow';
 import { takeSearch } from '../../utils/pendingSearch';
 import SearchBox from './utilities/SearchBox';
+import { milesToKm } from '../../utils/miles';
 import JobsForYou from './utilities/JobsForYou';
 import QuickFilterDropdowns, { applyAdvancedFilters } from './utilities/Filter';
 
 
 
 
-const EMPTY_SEARCH = { keyword: '', location: '', suggestionType: '', near: null };
+const EMPTY_SEARCH = { keyword: '', location: '', suggestionType: '', near: null, miles: 25 };
 const EMPTY_FILTERS = {
   jobtype: '',
   companyType: '',
@@ -23,11 +24,12 @@ const EMPTY_FILTERS = {
   location: '',
   datePosted: '',
   salary: 0,
+  salaryUnit: 'year',
 };
 const JOBS_PER_PAGE = 6;
 
 // What the search box sends to the backend
-const toQuery = ({ keyword, location, suggestionType, near }) => {
+const toQuery = ({ keyword, location, suggestionType, near, miles }) => {
   const query = {};
   const word = keyword.trim();
   const place = location.trim();
@@ -44,9 +46,9 @@ const toQuery = ({ keyword, location, suggestionType, near }) => {
   if (/^remote$/i.test(place) && !query.jobmode) {
     query.jobmode = 'Remote';
   } else if (place) {
-    query.location = place;
+    Object.assign(query, { location: place, radius: milesToKm(miles) }); // all jobs around a known city
   } else if (near) {
-    Object.assign(query, near); // lat, lng and radius
+    Object.assign(query, near, { radius: milesToKm(miles) }); // near is lat and lng
   }
   return query;
 };
@@ -58,6 +60,7 @@ function CandidateHome() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [corrected, setCorrected] = useState({});
+  const [around, setAround] = useState(null); // { city: "Tampa, Florida", miles: 25 }
   const [searchPerformed, setSearchPerformed] = useState(false);
   const [searchParams, setSearchParams] = useState(EMPTY_SEARCH);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -85,6 +88,7 @@ function CandidateHome() {
         more = Boolean(data.next);
         setJobData([...jobs]);
         setCorrected(data.corrected || {});
+        setAround(data.around ? { city: data.around, miles: params.miles } : null);
         setLoading(false);
       }
     } catch (error) {
@@ -92,6 +96,7 @@ function CandidateHome() {
       console.error('Error loading jobs:', error.message);
       setJobData([]);
       setCorrected({});
+      setAround(null);
       setError('Jobs could not be loaded. Please try again.');
     } finally {
       if (search === latestSearch.current) setLoading(false);
@@ -114,6 +119,12 @@ function CandidateHome() {
 
   const handleNear = (near) => {
     const params = { ...searchParams, near, location: '' };
+    setSearchParams(params);
+    handleSearch(params);
+  };
+
+  const handleMiles = (miles) => {
+    const params = { ...searchParams, miles };
     setSearchParams(params);
     handleSearch(params);
   };
@@ -150,6 +161,8 @@ function CandidateHome() {
         handleSearchInputChange={handleSearchInputChange}
         handleSearch={handleSearch}
         handleNear={handleNear}
+        handleMiles={handleMiles}
+        around={around?.city}
         isSearching={loading}
       />
 
@@ -181,7 +194,7 @@ function CandidateHome() {
           {correction && <p className="search-correction" role="status">Showing results for <strong>{correction}</strong></p>}
           <div className="search-status">
             <p className="activejobs">
-              {filteredJobs.length} active job{filteredJobs.length !== 1 ? 's' : ''} found
+              {filteredJobs.length} active job{filteredJobs.length !== 1 ? 's' : ''} found{around && ` within ${around.miles} miles of ${around.city}`}
             </p>
             {searchPerformed && filteredJobs.length > 0 && (
               <button onClick={showAllJobs} className="view-all-jobs-button">
@@ -196,12 +209,12 @@ function CandidateHome() {
                 <JobCard
                   key={job.id}
                   {...JobCard.fromJob(job)}
-                  distance={searchParams.near ? job.distance_km : null}
+                  distance={searchParams.near || around ? job.distance_km : null}
                 />
               ))
             ) : (
               <div className="no-jobs-message-h1233">
-                <p>{searchParams.near ? 'No jobs with a map position in this distance' : 'No active jobs match your current filters'}</p>
+                <p>{searchParams.near || around ? 'No jobs in this distance yet. Try a bigger distance.' : 'No active jobs match your current filters'}</p>
                 <BlinkingArrow onClick={showAllJobs} />
               </div>
             )}

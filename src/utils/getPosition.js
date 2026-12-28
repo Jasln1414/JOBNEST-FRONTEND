@@ -2,9 +2,9 @@
 const round = (value) => Math.round(value * 100) / 100;
 
 const PROBLEMS = {
-  1: 'Location is blocked. Allow it for this site in your browser, then try again.',
-  2: 'Your device could not find its location. Please try again.',
-  3: 'Finding your location took too long. Please try again.',
+  1: 'Location is blocked. Allow it for this site in your browser, or type your city.',
+  2: 'Your device could not find its location. Type your city instead, such as Tampa, FL.',
+  3: 'Finding your location took too long. Try again, or type your city.',
 };
 
 const getPosition = () => new Promise((resolve, reject) => {

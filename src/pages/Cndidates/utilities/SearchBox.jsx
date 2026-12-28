@@ -5,9 +5,9 @@ import getPosition from '../../../utils/getPosition';
 import { GrSearch, GoLocation, API_CONFIG, debounce, AuthService, CacheService } from './utilssearch';
 
 
-const DISTANCES = [10, 25, 50, 100];
+const DISTANCES = [5, 10, 25, 50, 100]; // miles
 
-function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handleNear, isSearching }) {
+function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handleNear, handleMiles, around, isSearching }) {
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState('');
   const { near } = searchParams;
@@ -34,7 +34,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
         const response = await axios.get(
           `${API_CONFIG.baseURL}${API_CONFIG.endpoints.autocomplete}`,
           {
-            params: { q: query },
+            params: { q: query, ...(field === 'location' && { cities: 1 }) },
             headers: AuthService.getAuthHeaders(),
           }
         );
@@ -120,7 +120,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
     }
     setLocating(true);
     try {
-      handleNear({ ...(await getPosition()), radius: 50 });
+      handleNear(await getPosition());
     } catch (error) {
       setLocationError(error.message);
     } finally {
@@ -183,7 +183,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
               value={searchParams.location}
               onChange={onInputChange}
               className="search-input"
-              placeholder={near ? 'Near me' : "City, state, or 'remote'"}
+              placeholder={near ? around || 'Near me' : "City, state, or 'remote'"}
               autoComplete="off"
             />
             {activeField === 'location' && suggestions.length > 0 && (
@@ -212,14 +212,14 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
         <button type="button" className="near-me__button" onClick={toggleNear} disabled={locating} aria-pressed={Boolean(near)}>
           <LocateFixed size={17} aria-hidden="true" /> {locating ? 'Finding you...' : 'Jobs near me'}
         </button>
-        {near && (
+        {(near || around) && (
           <select
             className="near-me__distance"
             aria-label="Distance"
-            value={near.radius}
-            onChange={(e) => handleNear({ ...near, radius: Number(e.target.value) })}
+            value={searchParams.miles}
+            onChange={(e) => handleMiles(Number(e.target.value))}
           >
-            {DISTANCES.map((km) => <option key={km} value={km}>Within {km} km</option>)}
+            {DISTANCES.map((miles) => <option key={miles} value={miles}>Within {miles} miles</option>)}
           </select>
         )}
         {locationError && <p className="near-me__error" role="alert">{locationError}</p>}

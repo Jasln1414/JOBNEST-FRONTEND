@@ -1,12 +1,12 @@
 import * as Yup from 'yup';
-import { SALARY, yearlySalary } from '../utils/salary';
+import { SALARY, tidySalary, yearlySalary } from '../utils/salary';
 
 const SALARY_HELP = 'Write the salary like ₹4 LPA, ₹20K, ₹20,000/month or $20/hour';
 const MAX_SALARY_TEXT = 20; // "from-to" as stored by the server
 
 // "₹20000/month" to "₹30000/month" is stored as "₹20000-₹30000/month" when the full text does not fit.
 export const salaryRange = ({ saleryfrom, saleryto }) => {
-  const [from, to] = [saleryfrom, saleryto].map((salary) => salary.trim().replace(/,/g, ''));
+  const [from, to] = [saleryfrom, saleryto].map(tidySalary);
   const [unit] = to.match(/\/.*$/) || [''];
   const tooLong = `${from}-${to}`.length > MAX_SALARY_TEXT;
   return tooLong && unit && from.endsWith(unit) ? `${from.slice(0, -unit.length)}-${to}` : `${from}-${to}`;
