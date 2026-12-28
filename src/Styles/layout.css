@@ -93,7 +93,6 @@
 .footer a { display: inline-block; padding: 5px 0; color: #c5cee0; }
 .footer a:hover { color: #fff; text-decoration: underline; }
 .footer .wn-brand { display: inline-flex; margin-bottom: 12px; color: #fff; }
-.footer .wn-brand img { padding: 4px; border-radius: 9px; background: #fff; }
 .footer .wn-brand:hover { text-decoration: none; }
 .footer__about { max-width: 320px; }
 .footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid #2a3957; font-size: 13.5px; }

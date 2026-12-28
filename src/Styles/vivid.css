@@ -46,7 +46,6 @@ html[data-dark] body::before {
 /* The blur sits on ::before: on the bar itself it would trap the phone menus inside the bar. */
 html[data-dark] .wn-header { background: none; }
 html[data-dark] .wn-header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--solid) 86%, transparent); backdrop-filter: blur(16px); }
-html[data-dark] .wn-brand img { padding: 3px; border-radius: 9px; background: #fff; }
 html[data-dark] .wn-side a.wn-side__link.active, html[data-dark] .wn-nav a.active { background: var(--fill); color: #fff; }
 html[data-dark] .wn-side a.wn-side__link.active svg { color: #fff; }
 @media (min-width: 1101px) { html[data-dark] .wn-side { background: color-mix(in srgb, var(--solid) 55%, transparent); } }
