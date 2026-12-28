@@ -51,19 +51,7 @@ const toQuery = ({ keyword, location, suggestionType, near }) => {
   return query;
 };
 
-// The backend sends the results in pages of at most 100
-const fetchAllResults = async (query) => {
-  const jobs = [];
-  let corrected = {};
-  for (let page = 1; ; page++) {
-    const { data } = await axios.get(`${API_URL}/api/empjob/search/`, {
-      params: { ...query, page, page_size: 100 },
-    });
-    jobs.push(...data.results);
-    corrected = data.corrected || {};
-    if (!data.next) return { jobs, corrected };
-  }
-};
+const TYPING_PAUSE = 250; // milliseconds without a key before the search starts by itself
 
 function CandidateHome() {
   const [jobData, setJobData] = useState([]);
@@ -74,11 +62,13 @@ function CandidateHome() {
   const [searchParams, setSearchParams] = useState(EMPTY_SEARCH);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const latestSearch = useRef(0);
+  const typing = useRef(null);
 
   const filteredJobs = useMemo(() => applyAdvancedFilters(filters, jobData), [filters, jobData]);
   const { pageItems, pager, setPage } = usePagination(filteredJobs, JOBS_PER_PAGE);
 
   const handleSearch = async (params = searchParams) => {
+    clearTimeout(typing.current);
     const search = ++latestSearch.current;
     const query = toQuery(params);
     setLoading(true);
@@ -86,10 +76,17 @@ function CandidateHome() {
     setSearchPerformed(Object.keys(query).length > 0);
     setPage(1);
     try {
-      const found = await fetchAllResults(query);
-      if (search !== latestSearch.current) return;
-      setJobData(found.jobs);
-      setCorrected(found.corrected);
+      // The backend sends at most 100 jobs at a time. The first ones are shown while the rest is loading.
+      const jobs = [];
+      for (let page = 1, more = true; more; page++) {
+        const { data } = await axios.get(`${API_URL}/api/empjob/search/`, { params: { ...query, page, page_size: 100 } });
+        if (search !== latestSearch.current) return;
+        jobs.push(...data.results);
+        more = Boolean(data.next);
+        setJobData([...jobs]);
+        setCorrected(data.corrected || {});
+        setLoading(false);
+      }
     } catch (error) {
       if (search !== latestSearch.current) return;
       console.error('Error loading jobs:', error.message);
@@ -102,14 +99,17 @@ function CandidateHome() {
   };
 
   const handleSearchInputChange = ({ target: { name, value, suggestionType = '' } }) => {
-    setSearchParams((prev) => ({
-      ...prev,
+    const next = {
+      ...searchParams,
       [name]: value,
       // A typed place replaces "near me"
-      near: name === 'location' && value ? null : prev.near,
+      near: name === 'location' && value ? null : searchParams.near,
       // Typing a new keyword ends the choice made from the suggestions
-      suggestionType: name === 'keyword' ? suggestionType : prev.suggestionType,
-    }));
+      suggestionType: name === 'keyword' ? suggestionType : searchParams.suggestionType,
+    };
+    setSearchParams(next);
+    clearTimeout(typing.current);
+    if (value.trim().length !== 1) typing.current = setTimeout(() => handleSearch(next), TYPING_PAUSE);
   };
 
   const handleNear = (near) => {
@@ -135,6 +135,7 @@ function CandidateHome() {
     const start = { ...EMPTY_SEARCH, ...takeSearch() }; // a search typed on the home page
     setSearchParams(start);
     handleSearch(start);
+    return () => clearTimeout(typing.current);
   }, []);
 
   return (
@@ -169,14 +170,14 @@ function CandidateHome() {
         </div>
       )}
 
-      {loading ? (
+      {loading && !jobData.length ? (
         <div className="loading-container-h1233">
           <div className="spinner-h1233"></div>
           <p>Loading job listings...</p>
         </div>
       ) : !error && (
-        <div className="jobs-content-area">
-          {!searchPerformed && <JobsForYou />}
+        <div className={`jobs-content-area ${loading ? 'is-refreshing' : ''}`}>
+          <div hidden={searchPerformed}><JobsForYou /></div>
           {correction && <p className="search-correction" role="status">Showing results for <strong>{correction}</strong></p>}
           <div className="search-status">
             <p className="activejobs">

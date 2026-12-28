@@ -54,7 +54,7 @@ function SearchBox({ searchParams, handleSearchInputChange, handleSearch, handle
     []
   );
 
-  const debouncedFetchSuggestions = useMemo(() => debounce(fetchSuggestions, 300), [fetchSuggestions]);
+  const debouncedFetchSuggestions = useMemo(() => debounce(fetchSuggestions, 150), [fetchSuggestions]);
 
   const onInputChange = (e) => {
     const { name, value } = e.target;
